@@ -21,6 +21,10 @@ reference with live examples.
   Sphinx package).
 - Source Sans 3 for text, Source Code Pro for code. Headings at weight 600, nothing heavier.
 - Flat surfaces, 1px hairlines, 4px radius (2px for tags, none for tables). Only a raised reading sheet casts a shadow.
+- Flyouts (menus, select lists, popovers) are opaque: `surface-200` with a hairline, never the page showing through.
+- An app's main menu stays on one line. Entries that do not fit move into a "More" menu, from the end of the list,
+  by measuring the free space and without breakpoints. The open page always stays in the bar, marked by weight 600
+  and a 2px accent line.
 - Running text near 65 characters per line. Code and other preformatted blocks never wrap.
 - Voice: short sentences, sentence case, no emoji, no exclamation marks.
 
