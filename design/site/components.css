@@ -1,5 +1,5 @@
 /* Michel Albert components. Tokens only; prefix ma-. */
-.ma-button{font:600 14px/21px var(--font-sans);height:36px;padding:0 var(--space-4);border:1px solid transparent;border-radius:var(--radius-md);cursor:pointer;display:inline-flex;align-items:center;gap:var(--space-2);transition:background-color var(--motion-fade),border-color var(--motion-fade)}
+.ma-button{text-decoration:none;white-space:nowrap;font:600 14px/21px var(--font-sans);height:36px;padding:0 var(--space-4);border:1px solid transparent;border-radius:var(--radius-md);cursor:pointer;display:inline-flex;align-items:center;gap:var(--space-2);transition:background-color var(--motion-fade),border-color var(--motion-fade)}
 .ma-button:focus-visible,.ma-input:focus-visible,.ma-link:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 .ma-button--primary{background:var(--accent);color:var(--on-accent)}
 .ma-button--primary:hover{background:var(--accent-hover)}
@@ -21,7 +21,7 @@
 .ma-tag--good{color:var(--good);border-color:var(--good)}
 .ma-tag--warn{color:var(--warn);border-color:var(--warn)}
 .ma-tag--critical{color:var(--critical);border-color:var(--critical)}
-.ma-callout{--k:var(--accent);--kbg:var(--accent-subtle);background:var(--kbg);border:1px solid var(--line);border-radius:var(--radius-md);color:var(--ink);font:400 14px/21px var(--font-sans);max-width:560px;overflow:hidden}
+.ma-callout{--k:var(--support);--kbg:var(--support-subtle);background:var(--kbg);border:1px solid var(--line);border-radius:var(--radius-md);color:var(--ink);font:400 14px/21px var(--font-sans);max-width:560px;overflow:hidden}
 .ma-callout--done{--k:var(--good);--kbg:var(--good-subtle)}
 .ma-callout--check{--k:var(--warn);--kbg:var(--warn-subtle)}
 .ma-callout--blocked{--k:var(--critical);--kbg:var(--critical-subtle)}
@@ -83,7 +83,7 @@
 /* Edge: the project's backdrop around the cards, tinted by the situation of the app. */
 .ma-edge-host{position:relative;isolation:isolate;overflow:hidden}
 .ma-edge{position:absolute;inset:0;z-index:-1;pointer-events:none;mask-size:100% 100%;background-color:var(--line-strong);opacity:.38}
-.ma-edge[data-level=mode]{background-color:var(--warn);opacity:.5}
+.ma-edge[data-level=mode]{background-color:var(--support);opacity:.5}
 .ma-edge[data-level=problem]{background-color:var(--critical);opacity:.5}
 .ma-edge[data-level=action]{background-color:var(--critical);opacity:.8}
 .ma-edge[data-calm]{opacity:.38}

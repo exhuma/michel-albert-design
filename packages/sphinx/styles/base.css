@@ -30,7 +30,7 @@ div.highlight pre { font-size: 0.875em !important; line-height: 1.5 !important; 
 
 /* ---------- callouts (admonitions): tinted, with a title bar ---------- */
 div.admonition, aside.admonition, .admonition {
-  --ma-c-bg: var(--ma-accent-subtle); --ma-c-fg: var(--ma-accent);
+  --ma-c-bg: var(--ma-support-subtle); --ma-c-fg: var(--ma-support);
   background: var(--ma-c-bg) !important; color: var(--ma-ink) !important;
   border: 1px solid var(--ma-line) !important; border-radius: var(--ma-radius-md) !important;
   box-shadow: none !important; padding: 0 1em 0.75em !important; overflow: hidden;

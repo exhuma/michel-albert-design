@@ -21,7 +21,7 @@ reference with live examples.
 
 ## Core rules
 
-- Dark is the main theme. One teal accent on warm brown neutrals; the accent is the only hue that is not a state.
+- Dark is the main theme. One apricot accent on warm brown neutrals, with teal (`support`) as its cool counterpart. All other hues are states.
   Diagrams add six category colours (`diagram-1` to `diagram-6`, text on them `on-diagram-N`): they only tell
   categories apart, never carry state, and stay distinct for protan, deutan and tritan readers (tested in the
   Sphinx package).
@@ -34,11 +34,23 @@ reference with live examples.
 - Running text near 65 characters per line. Code and other preformatted blocks never wrap.
 - Voice: short sentences, sentence case, no emoji, no exclamation marks.
 
+## Colour
+
+- The accent marks what is active: primary buttons, links, focus, selection.
+- `support` marks what is neutral or deliberate: notes, modes the user switched
+  on, code keywords. Never use it for a button, a link or a selection.
+- Hues are chosen on the OKLCH wheel. The accent (64°) has almost the hue of
+  `clay`, so it belongs to the brown surfaces. `warn` (100°) and `critical`
+  (16°) keep their distance from it. When you change one of them, check the
+  others too.
+- For some colour-blind readers, the accent and `warn` look nearly the same in
+  the light theme. A state always carries its word.
+
 ## Apps
 
 - A panel is a card. Its name is top left, its count or cost top right. Help
   for the selected item and the actions have a fixed place at the bottom.
-- Muted ink is for labels, ink for values, teal for what is active, critical
+- Muted ink is for labels, ink for values, the accent for what is active, critical
   for what is blocked or dangerous.
 - One mark per group shows the selection: a tinted field in lists, corner
   marks in grids, the 2px line in tabs. The selected name is set in weight
@@ -59,7 +71,7 @@ middle. It tells the situation of the whole app, never of a single item.
 | Level | Use for | Look |
 |---|---|---|
 | `rest` | Nothing to tell | Neutral, still |
-| `mode` | Something the user switched on | `warn`, swells up once |
+| `mode` | Something the user switched on | `support`, swells up once |
 | `problem` | Something is wrong, the app handles it | `critical`, fades in |
 | `action` | The user has to act | `critical` and stronger, breathes |
 

@@ -12,6 +12,9 @@ body{background:var(--surface-100);color:var(--ink);font:400 18.5px/30px var(--f
 *{box-sizing:border-box}
 .wrap{max-width:960px;margin:0 auto;padding-inline:var(--space-4);padding-block:var(--space-6) var(--space-8)}
 header.top{display:flex;justify-content:space-between;align-items:center;gap:var(--space-4);padding-bottom:var(--space-4);border-bottom:1px solid var(--line)}
+header.top{flex-wrap:wrap}
+header.top .mark{margin-right:auto}
+header.top nav{order:1;width:100%}
 .mark{font:600 19px/26px var(--font-sans)}
 nav{display:flex;gap:var(--space-4);flex-wrap:wrap;font:400 14px/21px var(--font-sans)}
 h1{font:600 44px/48px var(--font-sans);letter-spacing:-.5px;margin:0;text-wrap:balance}
@@ -54,7 +57,8 @@ footer{margin-top:var(--space-7);padding-top:var(--space-4);border-top:1px solid
 .app{border:1px solid var(--line);border-radius:var(--radius-md)}
 .app-head{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:var(--space-2) var(--space-4);min-height:56px;padding:var(--space-2) var(--space-4);background:var(--surface-200);border-bottom:1px solid var(--line);font-size:14px;line-height:21px}
 .app-head b{font-weight:600}
-.app-mode{color:var(--warn)}
+.app-mode{color:var(--support)}
+#wheel text{font:600 14px var(--font-sans);fill:var(--ink)}
 .app-body{padding:var(--space-7) var(--space-8) 80px}
 @media (max-width:600px){.app-body{padding:var(--space-6) var(--space-5) var(--space-7)}}
 </style>
@@ -64,11 +68,12 @@ footer{margin-top:var(--space-7);padding-top:var(--space-4);border-top:1px solid
 <div class="hero">
 <span class="label">Design system</span>
 <h1>Calm, precise, plain.</h1>
-<p class="lede">The visual identity for my site, blog, self-hosted tools, READMEs and talks. Dark is the main theme. One teal accent sits on warm brown neutrals, set in Source Sans 3 with 4px corners and flat surfaces.</p>
+<p class="lede">The visual identity for my site, blog, self-hosted tools, READMEs and talks. Dark is the main theme. One apricot accent sits on warm brown neutrals, with teal as its cool counterpart, set in Source Sans 3 with 4px corners and flat surfaces.</p>
 <div class="row"><a class="ma-button ma-button--primary" href="#components">See the components</a><a class="ma-button ma-button--ghost" href="#colour">Read the palette →</a></div>
 </div>
 
-<section id="colour"><h2>Colour</h2><p>Text sits on <code class="mono">surface-100</code>, <code class="mono">surface-200</code> or <code class="mono">surface-300</code>. The accent is the only hue that is not a state, apart from the six <code class="mono">diagram</code> colours, which only tell categories apart in diagrams and stay distinct for colour-blind readers. Switch the theme to see both palettes.</p>
+<section id="colour"><h2>Colour</h2><p>Text sits on <code class="mono">surface-100</code>, <code class="mono">surface-200</code> or <code class="mono">surface-300</code>. The accent is warm and marks what is active. Teal is its cool counterpart: it marks notes, modes and code keywords, but never a button, a link or a selection. All other hues are states, apart from the six <code class="mono">diagram</code> colours, which only tell categories apart in diagrams and stay distinct for colour-blind readers. Switch the theme to see both palettes.</p>
+<div class="grid2" style="align-items:center"><svg id="wheel" viewBox="-30 0 370 300" role="img" aria-label="Colour wheel: critical at 16 degrees, accent at 64, warn at 100, good at 145 and teal at 186 degrees" style="max-width:330px;width:100%"></svg><div class="col"><h3>Why these hues</h3><p>The accent has almost the hue of clay, so it belongs to the brown surfaces. This makes the page warm and calm.</p><p>A warm accent comes close to the usual warning and error colours. For this reason, "warn" moved to yellow and "critical" towards rose. There are at least 35 degrees between any two neighbours.</p><p>For some colour-blind readers, accent and "warn" look nearly the same in the light theme. So a state always carries its word.</p></div></div>
 <div class="swatches" id="sw"></div></section>
 
 <section id="type"><h2>Type</h2><p>Source Sans 3 for all text, Source Code Pro for code, paths and figures. Headings use weight 600 and nothing heavier.</p>
@@ -145,7 +150,7 @@ footer{margin-top:var(--space-7);padding-top:var(--space-4);border-top:1px solid
 <div class="app ma-edge-host" id="app"><div class="app-head"><b>quartermaster</b><div class="row" id="app-status" role="status"></div></div><div class="app-body"><div class="ma-card"><div class="ma-card__head"><h3 class="ma-card__name">General</h3><span class="ma-card__count">2</span></div><dl class="ma-values"><div><dt>Language</dt><dd>English</dd></div><div><dt>Time zone</dt><dd>Europe/Luxembourg</dd></div></dl></div></div></div>
 <div class="tablewrap"><table class="ma-table"><thead><tr><th>Level</th><th>Use for</th><th>Look</th></tr></thead><tbody>
 <tr><td>Rest</td><td>Nothing to tell. The identity of the app.</td><td>Neutral, quiet, still</td></tr>
-<tr><td>Mode</td><td>Something the user switched on: maintenance, acting as another user, production</td><td>Ochre. Swells up on entry, then still</td></tr>
+<tr><td>Mode</td><td>Something the user switched on: maintenance, acting as another user, production</td><td>Teal. Swells up on entry, then still</td></tr>
 <tr><td>Problem</td><td>Something is wrong, and the app is handling it</td><td>Red. Fades in, then still</td></tr>
 <tr><td>Needs you</td><td>The user has to act, or something is lost</td><td>Red and stronger. Breathes until the user acts</td></tr></tbody></table></div>
 <ol class="rules">
@@ -193,7 +198,7 @@ footer{margin-top:var(--space-7);padding-top:var(--space-4);border-top:1px solid
 <p>Slides leave the audience free to listen. Everything on screen either proves the point I am making or tells people where they are. Speaker notes never appear on the audience screen.</p>
 <p>There are two deck types. Talks are heard once. Courses run over days and people look things up in them afterwards, so they carry more text and more orientation.</p>
 <div class="grid2">
-<figure><svg viewBox="0 0 1920 1080" role="img" aria-label="Talk content slide: dark brown, sentence headline, code with one focused line, progress rail at the bottom" font-family="Source Sans 3, sans-serif"><rect width="1920" height="1080" fill="#1c1916"/><text x="120" y="170" font-size="56" font-weight="600" fill="#ece6dd">Timeouts belong on every call</text><rect x="120" y="230" width="1300" height="420" rx="4" fill="#2e2924" stroke="#3d3731" stroke-width="2"/><g font-family="Source Code Pro, monospace" font-size="30"><text x="160" y="295" fill="#ece6dd" opacity=".45">def fetch(url):</text><text x="160" y="340" fill="#ece6dd">    resp = <tspan fill="#4fb3a9">get</tspan>(url, timeout=<tspan fill="#e8806a">5</tspan>)</text><text x="160" y="385" fill="#ece6dd" opacity=".45">    resp.raise_for_status()</text><text x="160" y="430" fill="#ece6dd" opacity=".45">    return resp.json()</text></g><rect y="1072" width="1920" height="8" fill="#3d3731"/><rect y="1072" width="640" height="8" fill="#7a7065"/><rect x="644" y="1072" width="320" height="8" fill="#4fb3a9"/></svg><figcaption>Talk. Dark brown, one assertion, one piece of evidence, progress rail.</figcaption></figure>
+<figure><svg viewBox="0 0 1920 1080" role="img" aria-label="Talk content slide: dark brown, sentence headline, code with one focused line, progress rail at the bottom" font-family="Source Sans 3, sans-serif"><rect width="1920" height="1080" fill="#1c1916"/><text x="120" y="170" font-size="56" font-weight="600" fill="#ece6dd">Timeouts belong on every call</text><rect x="120" y="230" width="1300" height="420" rx="4" fill="#2e2924" stroke="#3d3731" stroke-width="2"/><g font-family="Source Code Pro, monospace" font-size="30"><text x="160" y="295" fill="#ece6dd" opacity=".45">def fetch(url):</text><text x="160" y="340" fill="#ece6dd">    resp = <tspan fill="#4fb3a9">get</tspan>(url, timeout=<tspan fill="#e8806a">5</tspan>)</text><text x="160" y="385" fill="#ece6dd" opacity=".45">    resp.raise_for_status()</text><text x="160" y="430" fill="#ece6dd" opacity=".45">    return resp.json()</text></g><rect y="1072" width="1920" height="8" fill="#3d3731"/><rect y="1072" width="640" height="8" fill="#7a7065"/><rect x="644" y="1072" width="320" height="8" fill="#f0a964"/></svg><figcaption>Talk. Dark brown, one assertion, one piece of evidence, progress rail.</figcaption></figure>
 <figure><svg viewBox="0 0 1920 1080" role="img" aria-label="Course content slide: dimmed sand, section label, reference layout with code and notes, footer with course, day and slide ID" font-family="Source Sans 3, sans-serif"><rect width="1920" height="1080" fill="#ebe5dc"/><text x="120" y="96" font-size="28" font-weight="600" letter-spacing="3" fill="#5e554b">2 · REQUESTS</text><text x="120" y="170" font-size="56" font-weight="600" fill="#231e19">Anatomy of a request</text><rect x="120" y="230" width="900" height="300" rx="4" fill="#f6f2ec" stroke="#d9d0c3" stroke-width="2"/><g font-family="Source Code Pro, monospace" font-size="30"><text x="160" y="295" fill="#231e19"><tspan fill="#0f6e68">GET</tspan> /shelf/ HTTP/1.1</text><text x="160" y="340" fill="#231e19" opacity=".45">Host: michel.albert.lu</text><text x="160" y="385" fill="#231e19" opacity=".45">Accept: text/html</text></g><g font-size="32" fill="#5e554b"><text x="1090" y="290">Line 1: method, target,</text><text x="1090" y="335">version.</text><text x="1090" y="400">Headers follow, one per line.</text><text x="1090" y="465">A blank line ends them.</text></g><line x1="120" y1="1010" x2="1800" y2="1010" stroke="#d9d0c3" stroke-width="2"/><text x="120" y="1050" font-size="28" fill="#5e554b">HTTP for developers · day 1</text><text x="1800" y="1050" font-size="28" fill="#5e554b" text-anchor="end" font-family="Source Code Pro, monospace">2.07</text></svg><figcaption>Course. Dimmed sand, reference layout, section label, footer with a quotable slide ID.</figcaption></figure>
 </div>
 <div class="tablewrap"><table class="ma-table"><thead><tr><th>Rule</th><th>Talks</th><th>Courses</th></tr></thead><tbody>
@@ -223,7 +228,7 @@ footer{margin-top:var(--space-7);padding-top:var(--space-4);border-top:1px solid
 <script src="examples.js"></script>
 <script>
 (function(){
-var names=["surface-100", "surface-200", "surface-300", "line", "line-strong", "ink", "ink-muted", "accent", "accent-hover", "on-accent", "accent-subtle", "clay", "good", "warn", "critical", "good-subtle", "warn-subtle", "critical-subtle", "shadow", "diagram-1", "diagram-2", "diagram-3", "diagram-4", "diagram-5", "diagram-6"];
+var names=["surface-100", "surface-200", "surface-300", "line", "line-strong", "ink", "ink-muted", "accent", "accent-hover", "on-accent", "accent-subtle", "support", "support-subtle", "clay", "good", "warn", "critical", "good-subtle", "warn-subtle", "critical-subtle", "shadow", "diagram-1", "diagram-2", "diagram-3", "diagram-4", "diagram-5", "diagram-6"];
 var sw=document.getElementById('sw');
 function paint(){
   var cs=getComputedStyle(document.documentElement);
@@ -238,7 +243,16 @@ function paint(){
     b.appendChild(s);b.appendChild(c);d.appendChild(i);d.appendChild(b);sw.appendChild(d);
   });
 }
-MaExamples.themeSwitch(document.getElementById('theme'),paint);paint();
+// Where the colours sit on the OKLCH wheel. The hues are those of the dark theme.
+function wheel(){
+  var cx=165,cy=150,R=105,h='',at=function(r,deg){var q=deg*Math.PI/180;return (cx+r*Math.cos(q)).toFixed(1)+' '+(cy-r*Math.sin(q)).toFixed(1)};
+  for(var i=0;i<360;i+=5)h+='<path d="M'+at(R,i)+'A'+R+' '+R+' 0 0 0 '+at(R,i+5.6)+'" fill="none" stroke-width="10" opacity=".55" stroke="oklch(.66 .11 '+(i+2.5)+')"/>';
+  [['critical',16],['accent',64],['warn',100],['good',145],['support',186]].forEach(function(c){
+    var main=c[0]==='accent',p=at(R,c[1]).split(' '),t=at(R+20,c[1]).split(' '),x=Math.cos(c[1]*Math.PI/180),v='var(--'+c[0]+')';
+    h+='<line x1="'+cx+'" y1="'+cy+'" x2="'+p[0]+'" y2="'+p[1]+'" stroke="'+v+'" stroke-width="'+(main?4:1.5)+'"/><circle cx="'+p[0]+'" cy="'+p[1]+'" r="'+(main?13:9)+'" fill="'+v+'" stroke="var(--surface-100)" stroke-width="3"/><text x="'+t[0]+'" y="'+(+t[1]+5)+'" text-anchor="'+(x<-.25?'end':x>.25?'start':'middle')+'">'+c[0]+'</text>'});
+  document.getElementById('wheel').innerHTML=h;
+}
+wheel();MaExamples.themeSwitch(document.getElementById('theme'),paint);paint();
 })();
 </script>
 <script>

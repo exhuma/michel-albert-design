@@ -123,7 +123,7 @@ Callouts
 
 .. note::
 
-   Note: neutral information, tinted with the accent.
+   Note: neutral information, tinted with teal.
 
 .. tip::
 
