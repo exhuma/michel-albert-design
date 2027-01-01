@@ -15,20 +15,51 @@ const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..')
 const read = p => readFileSync(join(ROOT, p), 'utf8')
 
 const backdrops = read('design/backdrops.mjs')
-const classic = [
-  '/* Michel Albert design system: seeded backdrops. Generated from design/backdrops.mjs by scripts/sync.mjs; do not edit. */',
+const components = read('design/components.mjs')
+
+// Browser build of a module, for pages opened from disk, where ES modules do not load.
+const classic = (source, file, title, global, names) => [
+  `/* Michel Albert design system: ${title}. Generated from design/${file} by scripts/sync.mjs; do not edit. */`,
   '(function(){',
-  backdrops.replace(/^export function /gm, 'function ').replace(/^export const /gm, 'const '),
-  'window.MaBackdrops={PALETTES:PALETTES,BACKDROPS:BACKDROPS,drawBackdrop:drawBackdrop,hash:hash,rng:rng};',
+  source
+    .replace(/^import (\{.*\}) from '\.\/backdrops\.mjs'$/gm, 'const $1 = window.MaBackdrops')
+    .replace(/^export function /gm, 'function ').replace(/^export const /gm, 'const '),
+  `window.${global}={${names.map(n => `${n}:${n}`).join(',')}};`,
   '})();',
   '',
 ].join('\n')
+const classicBackdrops = classic(backdrops, 'backdrops.mjs', 'seeded backdrops', 'MaBackdrops',
+  ['PALETTES', 'BACKDROPS', 'drawBackdrop', 'hash', 'rng'])
+
+// The tokens as CSS variables. Dark is the default, light follows the system or data-theme.
+function tokensCss({ color, type, spacing, radius, motion }) {
+  const alias = v => v.replace(/^\{(.+)\}$/, 'var(--$1)')
+  const block = (selector, lines) => `${selector} {\n${lines.map(l => `  ${l}`).join('\n')}\n}`
+  const colours = theme => [
+    `color-scheme: ${theme};`,
+    ...color.tokens.map(({ name, value }) => `--${name}: ${alias(typeof value === 'string' ? value : value[theme])};`),
+  ]
+  const shared = [
+    ...Object.entries(type.families).map(([name, value]) => `--font-${name}: ${value};`),
+    ...[spacing.tokens, radius.tokens, motion.durations, motion.easings].flat().map(t => `--${t.name}: ${t.value};`),
+  ]
+  return [
+    '/* Michel Albert design system: tokens. Generated from design/tokens.json by scripts/sync.mjs; do not edit. */',
+    block(':root', [...colours('dark'), ...shared]),
+    `@media (prefers-color-scheme: light) {\n${block(':root:not([data-theme="dark"])', colours('light'))}\n}`,
+    block(':root[data-theme="light"]', colours('light')),
+    '',
+  ].join('\n')
+}
 
 const targets = [
   ['packages/sphinx/src/michel_albert_sphinx/tokens.json', read('design/tokens.json')],
   ['packages/slidev/utils/backdrops.mjs', backdrops],
-  ['design/site/backdrops.js', classic],
-  ['packages/sphinx/src/michel_albert_sphinx/static/backdrops.js', classic],
+  ['design/site/tokens.css', tokensCss(JSON.parse(read('design/tokens.json')))],
+  ['design/site/backdrops.js', classicBackdrops],
+  ['design/site/components.js', classic(components, 'components.mjs', 'component behaviour', 'MaComponents',
+    ['moveMark', 'drawLeader', 'createSelection', 'createEdge', 'createDialog'])],
+  ['packages/sphinx/src/michel_albert_sphinx/static/backdrops.js', classicBackdrops],
 ]
 
 const check = process.argv.includes('--check')

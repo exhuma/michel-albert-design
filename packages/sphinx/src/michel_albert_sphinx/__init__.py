@@ -186,7 +186,9 @@ def setup(app: Sphinx) -> dict[str, Any]:
     app.add_config_value("michel_albert_backdrop_seed", None, "html", (str, type(None)))
     app.add_post_transform(MarginNotes)
     app.add_post_transform(StartPageLede)
-    app.connect("config-inited", _configure, priority=400)
+    # Before sphinx-immaterial merges its own defaults (priority 50 since 0.13.12, 500 before).
+    # Otherwise its default fonts win, and every build downloads them from Google.
+    app.connect("config-inited", _configure, priority=40)
     app.connect("builder-inited", _add_backdrop)
     app.add_css_file("michel-albert.css", priority=900)
     app.add_js_file("michel-albert.js", priority=900)

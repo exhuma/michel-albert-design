@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<title>Demo app · Michel Albert Design System</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="fonts.css">
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="components.css">
+<link rel="stylesheet" href="examples.css">
+<style>
+*{box-sizing:border-box}
+html,body{height:100%}
+body{margin:0;background:var(--surface-100);color:var(--ink);font:400 14px/21px var(--font-sans)}
+h1,h3,p{margin:0}
+h1{font:600 19px/26px var(--font-sans)}
+.row{display:flex;flex-wrap:wrap;gap:var(--space-2) var(--space-3);align-items:center}
+.muted{color:var(--ink-muted)}
+.mono{font:400 14px/21px var(--font-mono);font-variant-numeric:tabular-nums}
+#app{min-height:100%;display:flex;flex-direction:column}
+.head{background:var(--surface-200);border-bottom:1px solid var(--line);padding:var(--space-2) var(--space-5) 0}
+.head-top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:var(--space-2) var(--space-4);min-height:44px}
+.head .ma-tabs{border:0}
+#status b{font-weight:600}
+main{flex:1;width:100%;max-width:1180px;margin:0 auto;padding:var(--space-7) clamp(var(--space-5),6vw,var(--space-8)) var(--space-8)}
+.view{display:grid;gap:var(--space-5)}
+.view[hidden]{display:none}
+.two{grid-template-columns:220px minmax(0,1fr)}
+.wide{grid-template-columns:minmax(0,1fr) 260px}
+.main{min-height:330px}
+.try{background:var(--surface-200);border-top:1px solid var(--line);padding:var(--space-3) var(--space-5)}
+.ma-button[aria-pressed=true]{border-color:var(--accent);color:var(--accent);background:var(--accent-subtle)}
+.mode{color:var(--support)}
+@media (max-width:720px){.two,.wide{grid-template-columns:minmax(0,1fr)}.main{min-height:0}.head,.try{padding-inline:var(--space-4)}}
+</style>
+<div id="app" class="ma-edge-host">
+<header class="head">
+<div class="head-top"><h1>quartermaster</h1><div class="row" id="status" role="status"></div><div class="row"><a class="ma-button ma-button--ghost" href="./">Design system</a><button id="theme" type="button" class="ma-button ma-button--secondary">Switch to light</button></div></div>
+<div class="ma-tabs" id="tabs" role="tablist" aria-label="Pages"><span class="ma-mark ma-mark--line"></span><button type="button" role="tab" data-label="Settings">Settings</button><button type="button" role="tab" data-label="Kits">Kits</button><button type="button" role="tab" data-label="Services">Services</button><button type="button" role="tab" data-label="Instances">Instances</button></div>
+</header>
+<main>
+<div class="view two" role="tabpanel" aria-label="Settings">
+<div class="ma-card"><div class="ma-card__head"><h3 class="ma-card__name">Sections</h3></div><div class="ma-list" id="sections"><span class="ma-mark ma-mark--field"></span></div></div>
+<div class="ma-card main"><div class="ma-card__head"><h3 class="ma-card__name" id="name"></h3><span class="ma-card__count" id="count"></span></div><dl class="ma-values" id="values"></dl><p class="ma-card__help" id="help"></p><div class="ma-card__foot" id="foot" style="margin-top:0"></div></div>
+</div>
+<div class="view wide" role="tabpanel" aria-label="Kits" hidden>
+<div class="ma-card main"><div class="ma-card__head"><h3 class="ma-card__name">Loaded kits</h3><span class="ma-card__count">5/10</span></div><div class="ma-grid" id="slots"><span class="ma-mark ma-mark--corners"></span></div></div>
+<div class="ma-card"><div class="ma-card__head"><h3 class="ma-card__name" id="kit"></h3></div><div id="kit-tag"></div><p class="ma-card__help" id="kit-text" aria-live="polite"></p></div>
+</div>
+<div class="view" role="tabpanel" aria-label="Services" hidden>
+<div class="ma-card"><div class="ma-card__head"><h3 class="ma-card__name">Services</h3><span class="ma-card__count">5</span></div><div class="map" id="map" style="height:310px"><svg aria-hidden="true"></svg><p aria-live="polite"></p></div></div>
+</div>
+<div class="view wide" role="tabpanel" aria-label="Instances" hidden>
+<div class="ma-card main"><div class="ma-card__head"><h3 class="ma-card__name">Instances</h3><span class="ma-card__count">3</span></div><div style="overflow-x:auto"><table class="ma-table"><thead><tr><th>Name</th><th>Capacity</th><th class="num">Kits</th><th>Status</th></tr></thead><tbody id="instances"></tbody></table></div>
+<div class="ma-card__foot" style="margin-top:0"><span class="muted" id="restarted" role="status"></span><button type="button" class="ma-button ma-button--danger" id="restart">Restart all</button></div>
+<div class="ma-callout" style="margin-top:var(--space-5)"><p class="ma-callout__title"><span class="ma-callout__glyph" aria-hidden="true">i</span>Note</p><p class="ma-callout__body">All content in this app is made up. See the <a class="ma-link" href="./#selection">design system</a> for the rules behind it.</p></div></div>
+<div class="ma-card" id="risky"></div>
+</div>
+</main>
+<footer class="try row"><span class="muted">Try the edge:</span><span class="row" id="levels" role="group" aria-label="Edge level"><button type="button" class="ma-button ma-button--secondary" data-level="rest">Rest</button><button type="button" class="ma-button ma-button--secondary" data-level="mode">Maintenance</button><button type="button" class="ma-button ma-button--secondary" data-level="problem">Problem</button><button type="button" class="ma-button ma-button--secondary" data-level="action">Needs you</button></span><button type="button" class="ma-button ma-button--ghost" id="lose">Lose the connection</button></footer>
+</div>
+<dialog class="ma-dialog" id="restart-dialog" aria-labelledby="restart-dialog-title"><h2 class="ma-dialog__title" id="restart-dialog-title">Restart 3 instances?</h2><p class="ma-dialog__text">Agents cannot load kits until they are running again. This takes about 20 seconds.</p><div class="ma-dialog__foot"><button type="button" class="ma-button ma-button--secondary" autofocus>Cancel</button><button type="button" class="ma-button ma-button--danger">Restart all</button></div></dialog>
+<script src="backdrops.js"></script>
+<script src="components.js"></script>
+<script src="examples.js"></script>
+<script>
+(function(){
+var C=MaComponents,X=MaExamples,$=function(id){return document.getElementById(id)};
+X.themeSwitch($('theme'));
+var views=document.querySelectorAll('.view');
+C.createSelection($('tabs'),{onPick:function(i){views.forEach(function(v,k){v.hidden=k!==i})}});
+
+// Settings
+var sections=[
+  {name:'General',help:'Name, language and time zone of this instance.',values:[['Instance name','quartermaster'],['Language','English'],['Time zone','Europe/Luxembourg']]},
+  {name:'Access',help:'Who may sign in, and for how long.',values:[['Sign-in','Keycloak'],['Session length','8 hours'],['API tokens','3 active']]},
+  {name:'Storage',help:'Where the kits are kept.',locked:true,values:[['Database','PostgreSQL 18'],['Backups','Every night'],['Retention','30 days']]},
+  {name:'Telemetry',help:'What the server reports about itself.',values:[['Metrics','On'],['Traces','Sampled, 10 %'],['Endpoint','otel.internal']]}];
+sections.forEach(function(s){var b=document.createElement('button');b.type='button';b.textContent=s.name;$('sections').appendChild(b)});
+var section=0;
+function showSection(){
+  var s=sections[section],blocked=edge.level==='problem'||edge.level==='action'?'No connection.':s.locked&&edge.level!=='mode'?'Needs maintenance mode.':'';
+  $('name').textContent=s.name;$('count').textContent=s.values.length;$('help').textContent=s.help;
+  $('values').innerHTML=s.values.map(function(v){return '<div><dt>'+v[0]+'</dt><dd>'+v[1]+'</dd></div>'}).join('');
+  $('foot').innerHTML=blocked?'<p class="ma-card__reason"><b>Blocked</b>'+blocked+'</p>':'<span class="muted">Changes apply at once.</span>';
+  if(!blocked)$('foot').append(X.button('primary','Change settings',function(){}));
+  else if(s.locked&&edge.level==='rest')$('foot').append(X.button('secondary','Turn it on',function(){level('mode')}));
+}
+
+// Edge and header
+var edge=C.createEdge($('app'),{seed:'quartermaster'}),timers=[],lost='';
+function time(){return new Date().toLocaleTimeString([],{hour:'2-digit',minute:'2-digit',second:'2-digit'})}
+function word(text,style){var b=document.createElement(style==='muted'?'span':'b');b.textContent=text;if(style==='muted'||style==='mode')b.className=style;else if(style)b.style.color='var(--'+style+')';return b}
+function level(l,note){
+  timers.forEach(clearTimeout);timers=[];
+  if((l==='problem'||l==='action')&&(edge.level==='rest'||edge.level==='mode'))lost=time();
+  edge.set(l);
+  var back=function(){level('rest','Connected again. Offline from '+lost+' to '+time()+'.')};
+  var got=X.button('secondary','Got it',function(){edge.calm();retry.focus();got.remove()}),retry=X.button('secondary','Try again',back);
+  $('status').replaceChildren.apply($('status'),{
+    rest:[word(note||'Connected','muted')],
+    mode:[word('Maintenance mode','mode'),X.button('secondary','Leave',function(){level('rest')})],
+    problem:[word('Connection lost','warn'),word('Trying again','muted')],
+    action:[word('Not connected','critical'),document.createTextNode('3 changes not saved'),got,retry]}[l]);
+  document.querySelectorAll('#levels button').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.level===l)});
+  showSection();
+}
+$('levels').addEventListener('click',function(e){var b=e.target.closest('button');if(b)level(b.dataset.level)});
+// The drop itself shows nothing. Only after 3 seconds it is worth telling.
+$('lose').onclick=function(){level('rest');timers=[setTimeout(function(){level('problem');timers=[setTimeout(function(){level('action')},5000)]},3000)]};
+C.createSelection($('sections'),{onPick:function(i){section=i;showSection()}});
+level('rest');
+
+// Kits
+var kits=[['Python','Naming, typing and layout of Python code.'],['Sphinx','Structure and theme of documentation.'],['Testing','Few, strong tests.'],['Git','Commits, branches and reviews.'],['UX','Feedback, states and keyboard use.']];
+var slots=[];for(var i=0;i<12;i++)slots.push(kits[i]?{name:kits[i][0],text:kits[i][1],state:'filled',tag:'good">Loaded'}:i<10?{name:'Free',text:'Load a kit to use this slot.',state:'free',tag:'">Free'}:{name:'Locked',text:'This server allows 10 kits. Raise the limit in its configuration.',state:'locked',tag:'warn">Locked'});
+X.slotGrid($('slots'),slots);
+C.createSelection($('slots'),{step:4,onPick:function(i){var s=slots[i];$('kit').textContent=s.name;$('kit-text').textContent=s.text;$('kit-tag').innerHTML='<span class="ma-tag ma-tag--'+s.tag+'</span>'}});
+
+X.networkMap($('map'),[{name:'traefik',text:'Edge proxy, 14 hosts',x:.1,y:.78},{name:'keycloak',text:'Sign-in for every tool',x:.33,y:.9},{name:'quartermaster',text:'Serves kits to agents',x:.55,y:.68},{name:'postgres',text:'Three databases',x:.76,y:.86},{name:'signoz',text:'Traces and metrics',x:.93,y:.64}]);
+
+[['quartermaster',8,10,312,'good">Running'],['quartermaster-dev',3,10,97,'accent">Updating'],['quartermaster-old',10,10,1284,'critical">Error']].forEach(function(r){
+  var tr=document.createElement('tr');tr.innerHTML='<td>'+r[0]+'</td><td><div class="ma-slots" role="meter" aria-label="Capacity" aria-valuemin="0" aria-valuemax="'+r[2]+'" aria-valuenow="'+r[1]+'"></div></td><td class="num">'+r[3].toLocaleString('en')+'</td><td><span class="ma-tag ma-tag--'+r[4]+'</span></td>';
+  for(var i=0;i<r[2];i++)tr.querySelector('.ma-slots').appendChild(X.slot(i<r[1]?'filled':'free'));$('instances').appendChild(tr)});
+// More than one item, so a dialog asks.
+var dialog=C.createDialog($('restart-dialog'),{seed:'quartermaster'}),answers=$('restart-dialog').querySelectorAll('button');
+$('restart').onclick=function(){$('restarted').textContent='';dialog.open(this)};
+answers[0].onclick=function(){dialog.close()};
+answers[1].onclick=function(){dialog.close();$('restarted').textContent='Restarted at '+time()+'.'};
+X.riskyCard($('risky'),{name:'quartermaster-old',count:'1,284',text:'Last used 12 days ago.',action:'Delete',warning:'All 1,284 kits and their history are lost. You cannot undo this.',done:'Deleted'});
+})();
+</script>

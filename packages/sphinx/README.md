@@ -32,7 +32,7 @@ the stylesheet. A project's own `html_theme_options` win key by key.
 ## What it looks like
 
 - Source Sans 3 for text, Source Code Pro for code, headings at weight 600.
-- Warm brown neutrals, one teal accent, flat surfaces with 1px hairlines, 4px radii.
+- Warm brown neutrals, one apricot accent with teal as its counterpart, flat surfaces with 1px hairlines, 4px radii.
 - Running text in a column of about 65 characters, with a line height of 1.62 and
   1.2em between paragraphs. Type grows with the screen (18.5 px on laptops, about
   20, 22 and 26 px at 1600, 2000 and 2800 px wide); the line length in characters
@@ -57,7 +57,7 @@ the stylesheet. A project's own `html_theme_options` win key by key.
 - Links in running text are underlined; navigation links are not.
 - Code and other preformatted text never wrap. Long lines scroll inside the block,
   which can be reached with Tab and scrolled with the arrow keys.
-- Callouts: `note` (accent), `tip`/`hint` (done), `warning`/`caution` (check),
+- Callouts: `note` (teal), `tip`/`hint` (done), `warning`/`caution` (check),
   `danger`/`error` (blocked).
 - Syntax highlighting uses the design system's `code-*` tokens: teal keywords, plum
   constants, dark-clay built-ins (`print`, `len`, `self`), slate function and class

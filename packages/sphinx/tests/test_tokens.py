@@ -26,10 +26,16 @@ PAIRS = [
     ("ink-muted", "surface-100", 4.5),
     ("ink-muted", "surface-300", 4.5),
     ("accent", "surface-100", 4.5),  # links
-    ("accent", "surface-300", 4.5),  # code keywords, linked inline code
-    ("accent", "accent-subtle", 4.5),  # callout title
-    ("ink", "accent-subtle", 4.5),  # callout text, active nav item
+    ("accent", "surface-300", 4.5),  # linked inline code
+    ("ink", "accent-subtle", 4.5),  # active nav item
+    ("support", "surface-100", 4.5),
+    ("support", "surface-200", 4.5),  # mode in an app header
+    ("support", "surface-300", 4.5),  # code keywords
+    ("support", "support-subtle", 4.5),  # note title
+    ("ink", "support-subtle", 4.5),  # note text
     ("on-accent", "accent", 4.5),
+    ("warn", "surface-200", 4.5),  # problem in an app header
+    ("critical", "surface-200", 4.5),  # danger button, needs-you header
     ("good", "surface-300", 4.5),  # code strings
     ("warn", "surface-300", 4.5),  # code numbers
     ("critical", "surface-300", 4.5),  # code errors
@@ -38,7 +44,8 @@ PAIRS = [
     ("critical", "critical-subtle", 4.5),
     ("line-strong", "surface-100", 3.0),
     ("line-strong", "surface-200", 3.0),
-    ("accent", "surface-200", 3.0),  # focus ring
+    ("accent", "surface-200", 4.5),  # links in cards, and the focus ring
+    ("accent", "accent-subtle", 4.5),  # accent tag
     *((f"on-diagram-{i}", f"diagram-{i}", 4.5) for i in range(1, 7)),  # diagram labels
 ]
 
