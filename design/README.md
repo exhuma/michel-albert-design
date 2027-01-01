@@ -63,6 +63,15 @@ reference with live examples.
   itself asks. "Cancel" appears where "Delete" was and has the focus. Use a
   dialog only if the action affects more than one item.
 
+### Dialog
+
+- A dialog builds itself from the pieces of the project's backdrop, starting at
+  the side of the button that was used. Afterwards it is a plain panel.
+- Only dialogs open like this. Menus, flyouts and tooltips fade.
+- The safe button has the focus. Escape works at any time.
+- Clicks count only when the panel is complete, so that a double click cannot
+  hit a button that just appeared.
+
 ### Edge
 
 The space around the cards carries the project's backdrop, faded towards the
@@ -94,8 +103,8 @@ middle. It tells the situation of the whole app, never of a single item.
   not when the page opens.
 - Values, numbers and typed text never animate.
 - Only the edge at level `action` repeats. Everything else moves once.
-- With `prefers-reduced-motion`, marks jump and the edge only changes its
-  colour and strength.
+- With `prefers-reduced-motion`, marks jump, dialogs appear at once and the
+  edge only changes its colour and strength.
 
 ## Backdrops
 

@@ -66,6 +66,8 @@
   --motion-back: 260ms;
   --motion-fade: 140ms;
   --motion-draw: 380ms;
+  --motion-open: 440ms;
+  --motion-close: 230ms;
   --motion-edge: 1000ms;
   --motion-breath: 4000ms;
   --ease-settle: cubic-bezier(.16,1,.3,1);

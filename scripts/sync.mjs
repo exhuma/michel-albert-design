@@ -58,7 +58,7 @@ const targets = [
   ['design/site/tokens.css', tokensCss(JSON.parse(read('design/tokens.json')))],
   ['design/site/backdrops.js', classicBackdrops],
   ['design/site/components.js', classic(components, 'components.mjs', 'component behaviour', 'MaComponents',
-    ['moveMark', 'drawLeader', 'createSelection', 'createEdge'])],
+    ['moveMark', 'drawLeader', 'createSelection', 'createEdge', 'createDialog'])],
   ['packages/sphinx/src/michel_albert_sphinx/static/backdrops.js', classicBackdrops],
 ]
 

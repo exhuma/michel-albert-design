@@ -63,7 +63,7 @@ footer{margin-top:var(--space-7);padding-top:var(--space-4);border-top:1px solid
 @media (max-width:600px){.app-body{padding:var(--space-6) var(--space-5) var(--space-7)}}
 </style>
 <div class="wrap">
-<header class="top"><span class="mark">Michel Albert</span><nav aria-label="Sections"><a class="ma-link" href="#colour">Colour</a><a class="ma-link" href="#type">Type</a><a class="ma-link" href="#shape">Shape</a><a class="ma-link" href="#components">Components</a><a class="ma-link" href="#selection">Selection</a><a class="ma-link" href="#states">States</a><a class="ma-link" href="#edge">Edge</a><a class="ma-link" href="#motion">Motion</a><a class="ma-link" href="#backdrops">Backdrops</a><a class="ma-link" href="#slides">Slides</a><a class="ma-link" href="#imagery">Imagery</a></nav><a class="ma-button ma-button--ghost" href="demo.html">Demo app</a><button id="theme" class="ma-button ma-button--secondary themebtn" type="button">Switch to light</button></header>
+<header class="top"><span class="mark">Michel Albert</span><nav aria-label="Sections"><a class="ma-link" href="#colour">Colour</a><a class="ma-link" href="#type">Type</a><a class="ma-link" href="#shape">Shape</a><a class="ma-link" href="#components">Components</a><a class="ma-link" href="#selection">Selection</a><a class="ma-link" href="#states">States</a><a class="ma-link" href="#dialog">Dialog</a><a class="ma-link" href="#edge">Edge</a><a class="ma-link" href="#motion">Motion</a><a class="ma-link" href="#backdrops">Backdrops</a><a class="ma-link" href="#slides">Slides</a><a class="ma-link" href="#imagery">Imagery</a></nav><a class="ma-button ma-button--ghost" href="demo.html">Demo app</a><button id="theme" class="ma-button ma-button--secondary themebtn" type="button">Switch to light</button></header>
 
 <div class="hero">
 <span class="label">Design system</span>
@@ -145,6 +145,15 @@ footer{margin-top:var(--space-7);padding-top:var(--space-4);border-top:1px solid
 <div class="ma-card" id="risky" style="min-height:190px"></div></div>
 </div></section>
 
+<section id="dialog"><h2>Dialog</h2><p>A dialog builds itself from the pieces of the project's backdrop: the bands between two lines, the facets, the area around each trace. It starts at the side of the button that was used. The lines run ahead, the panel follows, and nothing of the pattern remains.</p>
+<div class="row"><button type="button" class="ma-button ma-button--danger" id="dialog-open">Delete 3 backups</button><label for="dialog-style">Backdrop</label><select class="ma-input" id="dialog-style" style="width:auto"></select></div>
+<ul>
+<li>Use a dialog only if the action affects more than one item. For a single item, the card itself asks.</li>
+<li>Menus, flyouts and tooltips do not get this opening. They only fade.</li>
+<li>"Cancel" has the focus, and Escape works at any time. Closing is faster than opening.</li>
+<li>With reduced motion, the dialog appears at once.</li>
+</ul>
+<dialog class="ma-dialog" id="dialog-sample" aria-labelledby="dialog-sample-title"><h2 class="ma-dialog__title" id="dialog-sample-title">Delete 3 backups?</h2><p class="ma-dialog__text">You cannot restore them afterwards. The next backup runs tonight.</p><div class="ma-dialog__foot"><button type="button" class="ma-button ma-button--secondary" autofocus>Cancel</button><button type="button" class="ma-button ma-button--danger">Delete</button></div></dialog></section>
 <section id="edge"><h2>Edge</h2><p>The space around the cards carries the project's backdrop and tells the situation of the whole app. If the edge keeps moving, it is the user's turn. Nothing else may keep it moving.</p>
 <div class="row" id="edge-levels" role="group" aria-label="Edge level"><button class="ma-button ma-button--secondary" data-level="rest">Rest</button><button class="ma-button ma-button--secondary" data-level="mode">Mode</button><button class="ma-button ma-button--secondary" data-level="problem">Problem</button><button class="ma-button ma-button--secondary" data-level="action">Needs you</button></div>
 <div class="app ma-edge-host" id="app"><div class="app-head"><b>quartermaster</b><div class="row" id="app-status" role="status"></div></div><div class="app-body"><div class="ma-card"><div class="ma-card__head"><h3 class="ma-card__name">General</h3><span class="ma-card__count">2</span></div><dl class="ma-values"><div><dt>Language</dt><dd>English</dd></div><div><dt>Time zone</dt><dd>Europe/Luxembourg</dd></div></dl></div></div></div>
@@ -169,6 +178,8 @@ footer{margin-top:var(--space-7);padding-top:var(--space-4);border-top:1px solid
 <tr><td>motion-back</td><td class="mono">260ms</td><td>Back edge of a travelling mark</td></tr>
 <tr><td>motion-fade</td><td class="mono">140ms</td><td>Content, flyouts and hover colours</td></tr>
 <tr><td>motion-draw</td><td class="mono">380ms</td><td>A leader line drawing itself</td></tr>
+<tr><td>motion-open</td><td class="mono">440ms</td><td>A dialog building itself</td></tr>
+<tr><td>motion-close</td><td class="mono">230ms</td><td>A dialog taking itself apart</td></tr>
 <tr><td>motion-edge</td><td class="mono">1000ms</td><td>The window edge on entry and exit</td></tr>
 <tr><td>motion-breath</td><td class="mono">4000ms</td><td>One breath of the edge while the user has to act</td></tr>
 <tr><td>ease-settle</td><td class="mono">cubic-bezier(.16,1,.3,1)</td><td>Everything that travels: fast start, long settle</td></tr></tbody></table></div>
@@ -302,6 +313,10 @@ function blocked(on,focus){
 blocked(true);
 X.riskyCard($('risky'),{name:'quartermaster-test',count:'312',text:'Test instance with 312 kits.',action:'Delete',warning:'All 312 kits and their history are lost. You cannot undo this.',done:'Deleted'});
 
+var sample=$('dialog-sample'),styles=$('dialog-style'),dialogs={};
+MaBackdrops.BACKDROPS.forEach(function(b){styles.add(new Option(b.id))});
+$('dialog-open').onclick=function(){var s=styles.value;dialogs[s]=dialogs[s]||C.createDialog(sample,{style:s,seed:'Michel Albert'});
+  sample.querySelectorAll('button').forEach(function(b){b.onclick=function(){dialogs[s].close()}});dialogs[s].open(this)};
 var edge=C.createEdge($('app'),{seed:'quartermaster'}),bar=$('app-status');
 var status={rest:'<span style="color:var(--ink-muted)">Connected</span>',mode:'<b class="app-mode">Maintenance mode</b>',problem:'<b style="color:var(--warn)">Connection lost</b><span style="color:var(--ink-muted)">Trying again</span>',action:'<b style="color:var(--critical)">Not connected</b><span>3 changes not saved</span>'};
 function level(l){

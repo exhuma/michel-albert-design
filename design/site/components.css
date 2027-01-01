@@ -90,4 +90,15 @@
 /* "Needs you" must not depend on colour or movement alone. */
 .ma-edge-host:has(>.ma-edge[data-level=action]:not([data-calm]))::after{content:"";position:absolute;inset:0;border:3px solid var(--critical);border-radius:inherit;pointer-events:none}
 
+/* Dialog. createDialog() builds the panel on a canvas. Without script it opens at once. */
+.ma-dialog{width:min(440px,calc(100vw - 32px));max-height:calc(100dvh - 32px);padding:var(--space-5);border:1px solid var(--line-strong);border-radius:var(--radius-md);background:var(--surface-300);color:var(--ink);font:400 16px/24px var(--font-sans)}
+.ma-dialog::backdrop{background:color-mix(in srgb,var(--surface-100) 75%,transparent);opacity:var(--dialog-scrim,1)}
+.ma-dialog>*{opacity:var(--dialog-text,1)}
+.ma-dialog>canvas{position:absolute;left:0;top:0;width:100%;opacity:1;pointer-events:none}
+.ma-dialog[data-building]{background:none;border-color:transparent}
+/* A double click must not hit a button that only just appeared. */
+.ma-dialog[data-building]>*{pointer-events:none}
+.ma-dialog__title{font:600 19px/26px var(--font-sans);margin:0 0 var(--space-2)}
+.ma-dialog__text{margin:0}
+.ma-dialog__foot{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:var(--space-3);margin-top:var(--space-5)}
 @media (prefers-reduced-motion:reduce){.ma-button,.ma-mark{transition:none!important}}

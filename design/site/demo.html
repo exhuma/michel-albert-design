@@ -51,12 +51,14 @@ main{flex:1;width:100%;max-width:1180px;margin:0 auto;padding:var(--space-7) cla
 </div>
 <div class="view wide" role="tabpanel" aria-label="Instances" hidden>
 <div class="ma-card main"><div class="ma-card__head"><h3 class="ma-card__name">Instances</h3><span class="ma-card__count">3</span></div><div style="overflow-x:auto"><table class="ma-table"><thead><tr><th>Name</th><th>Capacity</th><th class="num">Kits</th><th>Status</th></tr></thead><tbody id="instances"></tbody></table></div>
+<div class="ma-card__foot" style="margin-top:0"><span class="muted" id="restarted" role="status"></span><button type="button" class="ma-button ma-button--danger" id="restart">Restart all</button></div>
 <div class="ma-callout" style="margin-top:var(--space-5)"><p class="ma-callout__title"><span class="ma-callout__glyph" aria-hidden="true">i</span>Note</p><p class="ma-callout__body">All content in this app is made up. See the <a class="ma-link" href="./#selection">design system</a> for the rules behind it.</p></div></div>
 <div class="ma-card" id="risky"></div>
 </div>
 </main>
 <footer class="try row"><span class="muted">Try the edge:</span><span class="row" id="levels" role="group" aria-label="Edge level"><button type="button" class="ma-button ma-button--secondary" data-level="rest">Rest</button><button type="button" class="ma-button ma-button--secondary" data-level="mode">Maintenance</button><button type="button" class="ma-button ma-button--secondary" data-level="problem">Problem</button><button type="button" class="ma-button ma-button--secondary" data-level="action">Needs you</button></span><button type="button" class="ma-button ma-button--ghost" id="lose">Lose the connection</button></footer>
 </div>
+<dialog class="ma-dialog" id="restart-dialog" aria-labelledby="restart-dialog-title"><h2 class="ma-dialog__title" id="restart-dialog-title">Restart 3 instances?</h2><p class="ma-dialog__text">Agents cannot load kits until they are running again. This takes about 20 seconds.</p><div class="ma-dialog__foot"><button type="button" class="ma-button ma-button--secondary" autofocus>Cancel</button><button type="button" class="ma-button ma-button--danger">Restart all</button></div></dialog>
 <script src="backdrops.js"></script>
 <script src="components.js"></script>
 <script src="examples.js"></script>
@@ -119,6 +121,11 @@ X.networkMap($('map'),[{name:'traefik',text:'Edge proxy, 14 hosts',x:.1,y:.78},{
 [['quartermaster',8,10,312,'good">Running'],['quartermaster-dev',3,10,97,'accent">Updating'],['quartermaster-old',10,10,1284,'critical">Error']].forEach(function(r){
   var tr=document.createElement('tr');tr.innerHTML='<td>'+r[0]+'</td><td><div class="ma-slots" role="meter" aria-label="Capacity" aria-valuemin="0" aria-valuemax="'+r[2]+'" aria-valuenow="'+r[1]+'"></div></td><td class="num">'+r[3].toLocaleString('en')+'</td><td><span class="ma-tag ma-tag--'+r[4]+'</span></td>';
   for(var i=0;i<r[2];i++)tr.querySelector('.ma-slots').appendChild(X.slot(i<r[1]?'filled':'free'));$('instances').appendChild(tr)});
+// More than one item, so a dialog asks.
+var dialog=C.createDialog($('restart-dialog'),{seed:'quartermaster'}),answers=$('restart-dialog').querySelectorAll('button');
+$('restart').onclick=function(){$('restarted').textContent='';dialog.open(this)};
+answers[0].onclick=function(){dialog.close()};
+answers[1].onclick=function(){dialog.close();$('restarted').textContent='Restarted at '+time()+'.'};
 X.riskyCard($('risky'),{name:'quartermaster-old',count:'1,284',text:'Last used 12 days ago.',action:'Delete',warning:'All 1,284 kits and their history are lost. You cannot undo this.',done:'Deleted'});
 })();
 </script>
