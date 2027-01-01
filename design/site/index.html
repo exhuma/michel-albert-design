@@ -2,7 +2,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@400;600&family=Source+Sans+3:wght@400;600&display=swap">
 <link rel="stylesheet" href="components.css">
 <style>
-:root{--surface-100:#1c1916;--surface-200:#24201c;--surface-300:#2e2924;--line:#3d3731;--line-strong:#7a7065;--ink:#ece6dd;--ink-muted:#a89f93;--accent:#4fb3a9;--accent-hover:#6cc7be;--on-accent:#10201e;--accent-subtle:#1f3331;--clay:#b07d56;--good:#8fb573;--warn:#e0a83c;--critical:#e8806a;--good-subtle:#232b1f;--warn-subtle:#2d2515;--critical-subtle:#33211c;--shadow:rgba(0,0,0,.40);--space-1:4px;--space-2:8px;--space-3:12px;--space-4:16px;--space-5:24px;--space-6:32px;--space-7:48px;--space-8:64px;--radius-0:0;--radius-sm:2px;--radius-md:4px;--font-sans:"Source Sans 3","Noto Sans",system-ui,sans-serif;--font-mono:"Source Code Pro",ui-monospace,Menlo,monospace;--diagram-1:#4f948c;--diagram-2:#b17e00;--diagram-3:#204e7d;--diagram-4:#6e3e33;--diagram-5:#fdb7e9;--diagram-6:#c5d3ac;--on-diagram-1:#24201c;--on-diagram-2:#24201c;--on-diagram-3:#ece6dd;--on-diagram-4:#ece6dd;--on-diagram-5:#24201c;--on-diagram-6:#24201c;color-scheme:dark}
+:root{--surface-100:#1c1916;--surface-200:#24201c;--surface-300:#2e2924;--line:#3d3731;--line-strong:#7a7065;--ink:#ece6dd;--ink-muted:#a89f93;--accent:#4fb3a9;--accent-hover:#6cc7be;--on-accent:#10201e;--accent-subtle:#1f3331;--clay:#b07d56;--good:#8fb573;--warn:#e0a83c;--critical:#e8806a;--good-subtle:#232b1f;--warn-subtle:#2d2515;--critical-subtle:#33211c;--shadow:rgba(0,0,0,.40);--space-1:4px;--space-2:8px;--space-3:12px;--space-4:16px;--space-5:24px;--space-6:32px;--space-7:48px;--space-8:64px;--radius-0:0;--radius-sm:2px;--radius-md:4px;--motion-front:130ms;--motion-back:260ms;--motion-fade:140ms;--motion-draw:380ms;--motion-edge:1000ms;--motion-breath:4000ms;--ease-settle:cubic-bezier(.16,1,.3,1);--font-sans:"Source Sans 3","Noto Sans",system-ui,sans-serif;--font-mono:"Source Code Pro",ui-monospace,Menlo,monospace;--diagram-1:#4f948c;--diagram-2:#b17e00;--diagram-3:#204e7d;--diagram-4:#6e3e33;--diagram-5:#fdb7e9;--diagram-6:#c5d3ac;--on-diagram-1:#24201c;--on-diagram-2:#24201c;--on-diagram-3:#ece6dd;--on-diagram-4:#ece6dd;--on-diagram-5:#24201c;--on-diagram-6:#24201c;color-scheme:dark}
 @media (prefers-color-scheme:light){:root:not([data-theme="dark"]){--surface-100:#f6f2ec;--surface-200:#fffdf9;--surface-300:#ebe5dc;--line:#d9d0c3;--line-strong:#8a7f72;--ink:#231e19;--ink-muted:#5e554b;--accent:#0f6e68;--accent-hover:#0a5651;--on-accent:#ffffff;--accent-subtle:#dcece9;--clay:#8c5a38;--good:#3d6b2a;--warn:#8a5a00;--critical:#a63a24;--good-subtle:#e1ecd9;--warn-subtle:#f3e6c6;--critical-subtle:#f3dcd5;--shadow:rgba(60,40,20,.14);--diagram-1:#abddd7;--diagram-2:#f6c88c;--diagram-3:#004a87;--diagram-4:#6f4c44;--diagram-5:#ba70a4;--diagram-6:#72912f;--on-diagram-1:#231e19;--on-diagram-2:#231e19;--on-diagram-3:#fffdf9;--on-diagram-4:#fffdf9;--on-diagram-5:#231e19;--on-diagram-6:#231e19;color-scheme:light}}
 :root[data-theme="light"]{--surface-100:#f6f2ec;--surface-200:#fffdf9;--surface-300:#ebe5dc;--line:#d9d0c3;--line-strong:#8a7f72;--ink:#231e19;--ink-muted:#5e554b;--accent:#0f6e68;--accent-hover:#0a5651;--on-accent:#ffffff;--accent-subtle:#dcece9;--clay:#8c5a38;--good:#3d6b2a;--warn:#8a5a00;--critical:#a63a24;--good-subtle:#e1ecd9;--warn-subtle:#f3e6c6;--critical-subtle:#f3dcd5;--shadow:rgba(60,40,20,.14);--diagram-1:#abddd7;--diagram-2:#f6c88c;--diagram-3:#004a87;--diagram-4:#6f4c44;--diagram-5:#ba70a4;--diagram-6:#72912f;--on-diagram-1:#231e19;--on-diagram-2:#231e19;--on-diagram-3:#fffdf9;--on-diagram-4:#fffdf9;--on-diagram-5:#231e19;--on-diagram-6:#231e19;color-scheme:light}
 body{background:var(--surface-100);color:var(--ink);font:400 18.5px/30px var(--font-sans)}
@@ -42,14 +42,29 @@ figcaption{font:400 14px/21px var(--font-sans);color:var(--ink-muted)}
 pre{margin:0;background:var(--surface-300);border:1px solid var(--line);border-radius:var(--radius-md);padding:var(--space-4);font:400 14px/21px var(--font-mono);overflow-x:auto}
 footer{margin-top:var(--space-7);padding-top:var(--space-4);border-top:1px solid var(--line);color:var(--ink-muted);font-size:14px;line-height:21px}
 .themebtn{cursor:pointer}
+.ma-button[aria-pressed=true]{border-color:var(--accent);color:var(--accent);background:var(--accent-subtle)}
 .rules{display:flex;flex-direction:column;gap:var(--space-3);margin:0;padding-left:var(--space-5);max-width:65ch}
 .ma-table td:first-child{color:var(--ink-muted);white-space:nowrap}
 .bd-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:var(--space-5) var(--space-4)}
 .bd-grid figure canvas{display:block;width:100%;height:auto;aspect-ratio:16/9;border:1px solid var(--line);border-radius:var(--radius-md)}
 .bd-grid figcaption b{color:var(--ink);font-weight:600}
+.map{position:relative;height:250px}
+.map svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.map line{stroke:var(--line-strong)}
+.map button{position:absolute;width:32px;height:32px;margin:-16px;padding:0;border:0;background:none;display:grid;place-items:center;cursor:pointer}
+.map button::before{content:"";width:14px;height:14px;border:1.5px solid var(--line-strong);border-radius:50%;background:var(--surface-200)}
+.map button[aria-pressed=true]::before{border-color:var(--accent);background:var(--accent)}
+.map button:focus-visible{outline:2px solid var(--accent);border-radius:var(--radius-sm)}
+.map p{position:absolute;width:150px;margin:0;font-size:14px;line-height:21px}
+.map b{display:block;font-weight:600;height:27px}
+.app{border:1px solid var(--line);border-radius:var(--radius-md)}
+.app-head{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:var(--space-2) var(--space-4);min-height:56px;padding:var(--space-2) var(--space-4);background:var(--surface-200);border-bottom:1px solid var(--line);font-size:14px;line-height:21px}
+.app-head b{font-weight:600}
+.app-body{padding:var(--space-7) var(--space-8) 80px}
+@media (max-width:600px){.app-body{padding:var(--space-6) var(--space-5) var(--space-7)}}
 </style>
 <div class="wrap">
-<header class="top"><span class="mark">Michel Albert</span><nav aria-label="Sections"><a class="ma-link" href="#colour">Colour</a><a class="ma-link" href="#type">Type</a><a class="ma-link" href="#shape">Shape</a><a class="ma-link" href="#components">Components</a><a class="ma-link" href="#backdrops">Backdrops</a><a class="ma-link" href="#slides">Slides</a><a class="ma-link" href="#imagery">Imagery</a></nav><button id="theme" class="ma-button ma-button--secondary themebtn" type="button">Switch to light</button></header>
+<header class="top"><span class="mark">Michel Albert</span><nav aria-label="Sections"><a class="ma-link" href="#colour">Colour</a><a class="ma-link" href="#type">Type</a><a class="ma-link" href="#shape">Shape</a><a class="ma-link" href="#components">Components</a><a class="ma-link" href="#selection">Selection</a><a class="ma-link" href="#states">States</a><a class="ma-link" href="#edge">Edge</a><a class="ma-link" href="#motion">Motion</a><a class="ma-link" href="#backdrops">Backdrops</a><a class="ma-link" href="#slides">Slides</a><a class="ma-link" href="#imagery">Imagery</a></nav><button id="theme" class="ma-button ma-button--secondary themebtn" type="button">Switch to light</button></header>
 
 <div class="hero">
 <span class="label">Design system</span>
@@ -89,7 +104,7 @@ footer{margin-top:var(--space-7);padding-top:var(--space-4);border-top:1px solid
 
 <section id="components"><h2>Components</h2><p>Flyouts are opaque: <code class="mono">surface-200</code> with a hairline. An app's main menu stays on one line. Entries that do not fit move into a "More" menu, from the end of the list, and the open page always stays in the bar.</p>
 <div class="grid2">
-<div class="card"><h3>Buttons</h3><div class="row"><button class="ma-button ma-button--primary" type="button">Save changes</button><button class="ma-button ma-button--secondary" type="button">Cancel</button><button class="ma-button ma-button--ghost" type="button">Read more →</button><button class="ma-button ma-button--primary" type="button" disabled>Saving</button></div></div>
+<div class="card"><h3>Buttons</h3><div class="row"><button class="ma-button ma-button--primary" type="button">Save changes</button><button class="ma-button ma-button--secondary" type="button">Cancel</button><button class="ma-button ma-button--ghost" type="button">Read more →</button><button class="ma-button ma-button--danger" type="button">Delete</button><button class="ma-button ma-button--primary" type="button" disabled>Saving</button></div></div>
 <div class="card"><h3>Tags</h3><div class="row"><span class="ma-tag">Draft</span><span class="ma-tag ma-tag--accent">In progress</span><span class="ma-tag ma-tag--good">Done</span><span class="ma-tag ma-tag--warn">Check</span><span class="ma-tag ma-tag--critical">Blocked</span></div></div>
 <div class="card"><h3>Fields</h3>
 <div class="ma-field"><label class="ma-field__label" for="f1">Task title</label><input id="f1" class="ma-input" placeholder="Harden auth middleware"><span class="ma-field__hint">Shown on the board.</span></div>
@@ -108,6 +123,62 @@ footer{margin-top:var(--space-7);padding-top:var(--space-4);border-top:1px solid
 <pre>git checkout -b vikunja/342/harden-auth-middleware</pre>
 </section>
 
+<section id="selection"><h2>Selection</h2><p>One mark per group, and it travels. Lists use a tinted field, grids use corner marks, tabs use the 2px line. The name of the selected item is set in weight 600. Focus keeps its own ring, so "selected" and "focused" stay two different things.</p>
+<div class="grid2">
+<div class="ma-card" id="sel"><div class="ma-tabs" role="tablist" aria-label="Example"><span class="ma-mark ma-mark--line"></span><button role="tab" data-label="Settings">Settings</button><button role="tab" data-label="Kits">Kits</button><button role="tab" data-label="Network">Network</button></div>
+<div class="ma-list" style="margin-top:var(--space-4)"><span class="ma-mark ma-mark--field"></span><button>General</button><button>Access</button><button>Storage</button><button>Telemetry</button></div>
+<p class="ma-card__help" id="sel-help" aria-live="polite"></p></div>
+<div class="ma-card"><div class="ma-card__head"><h3 class="ma-card__name">Services</h3><span class="ma-card__count">4</span></div><div class="map" id="map"><svg aria-hidden="true"></svg><p aria-live="polite"></p></div></div>
+</div>
+<p>In a map or diagram, a leader line connects the item to its text. It draws itself when the selection changes, but not when the page opens.</p>
+</section>
+
+<section id="states"><h2>States</h2>
+<div class="grid2">
+<div class="col"><h3>Slots</h3><p>A solid square is filled, an outline is free, a hatched one is locked. The shape carries the state, so it also works without colour. Show the whole capacity, and always write the number next to it.</p>
+<div class="ma-card"><div class="ma-card__head"><h3 class="ma-card__name">Loaded kits</h3><span class="ma-card__count">5/10</span></div><div class="ma-grid" id="slots"><span class="ma-mark ma-mark--corners"></span></div><p class="ma-card__help" id="slot-help" aria-live="polite"></p></div>
+<p>The same squares at 12px make a small capacity bar.</p>
+<div class="row"><div class="ma-slots" id="meter" role="meter" aria-label="Loaded kits" aria-valuemin="0" aria-valuemax="10" aria-valuenow="5"></div><span class="mono">5/10</span></div></div>
+<div class="col"><h3>Blocked panel</h3><p>The content stays readable. The reason takes the place of the action, together with a way out if there is one.</p>
+<div class="ma-card" id="blocked"><div class="ma-card__head"><h3 class="ma-card__name">Storage</h3><span class="ma-card__count">3</span></div><dl class="ma-values"><div><dt>Database</dt><dd>PostgreSQL 18</dd></div><div><dt>Backups</dt><dd>Every night</dd></div><div><dt>Retention</dt><dd>30 days</dd></div></dl><div class="ma-card__foot"></div></div>
+<h3>Risky action</h3><p>Offer undo if you can. If not, the card itself asks. "Cancel" appears where "Delete" was and has the focus, so a double click does no harm.</p>
+<div class="ma-card" id="risky" style="min-height:190px"></div></div>
+</div></section>
+
+<section id="edge"><h2>Edge</h2><p>The space around the cards carries the project's backdrop and tells the situation of the whole app. If the edge keeps moving, it is the user's turn. Nothing else may keep it moving.</p>
+<div class="row" id="edge-levels" role="group" aria-label="Edge level"><button class="ma-button ma-button--secondary" data-level="rest">Rest</button><button class="ma-button ma-button--secondary" data-level="mode">Mode</button><button class="ma-button ma-button--secondary" data-level="problem">Problem</button><button class="ma-button ma-button--secondary" data-level="action">Needs you</button></div>
+<div class="app ma-edge-host" id="app"><div class="app-head"><b>quartermaster</b><div class="row" id="app-status" role="status"></div></div><div class="app-body"><div class="ma-card"><div class="ma-card__head"><h3 class="ma-card__name">General</h3><span class="ma-card__count">2</span></div><dl class="ma-values"><div><dt>Language</dt><dd>English</dd></div><div><dt>Time zone</dt><dd>Europe/Luxembourg</dd></div></dl></div></div></div>
+<div class="tablewrap"><table class="ma-table"><thead><tr><th>Level</th><th>Use for</th><th>Look</th></tr></thead><tbody>
+<tr><td>Rest</td><td>Nothing to tell. The identity of the app.</td><td>Neutral, quiet, still</td></tr>
+<tr><td>Mode</td><td>Something the user switched on: maintenance, acting as another user, production</td><td>Ochre. Swells up on entry, then still</td></tr>
+<tr><td>Problem</td><td>Something is wrong, and the app is handling it</td><td>Red. Fades in, then still</td></tr>
+<tr><td>Needs you</td><td>The user has to act, or something is lost</td><td>Red and stronger. Breathes until the user acts</td></tr></tbody></table></div>
+<ol class="rules">
+<li>The header always names the situation in words and holds the way out. The edge is never the only signal.</li>
+<li>"Needs you" has a "Got it" button. It stops the movement and keeps the message.</li>
+<li>Show the highest level only: needs you, problem, mode, rest.</li>
+<li>Show a lost connection only after about 3 seconds, because most drops end by themselves. This number is a guess and has not been tested yet.</li>
+<li>When a problem is over, go back to rest and leave a note in the header with the start and the end time.</li>
+<li>Form errors, finished saves and single failed items do not belong here. Use a callout or a tag.</li>
+</ol></section>
+
+<section id="motion"><h2>Motion</h2><p>Motion shows where something went. A mark's front edge leaves first and its back edge follows, so it stretches from the old place to the new one. A new selection interrupts it at once.</p>
+<div class="tablewrap"><table class="ma-table"><thead><tr><th>Token</th><th>Value</th><th>Use for</th></tr></thead><tbody>
+<tr><td>motion-front</td><td class="mono">130ms</td><td>Front edge of a travelling mark</td></tr>
+<tr><td>motion-back</td><td class="mono">260ms</td><td>Back edge of a travelling mark</td></tr>
+<tr><td>motion-fade</td><td class="mono">140ms</td><td>Content, flyouts and hover colours</td></tr>
+<tr><td>motion-draw</td><td class="mono">380ms</td><td>A leader line drawing itself</td></tr>
+<tr><td>motion-edge</td><td class="mono">1000ms</td><td>The window edge on entry and exit</td></tr>
+<tr><td>motion-breath</td><td class="mono">4000ms</td><td>One breath of the edge while the user has to act</td></tr>
+<tr><td>ease-settle</td><td class="mono">cubic-bezier(.16,1,.3,1)</td><td>Everything that travels: fast start, long settle</td></tr></tbody></table></div>
+<ol class="rules">
+<li>Values, numbers and typed text change at once. They never animate.</li>
+<li>Only the edge at "needs you" repeats. Everything else moves once and stops.</li>
+<li>With <code class="mono">prefers-reduced-motion</code>, marks jump and the edge only changes its colour and strength.</li>
+<li>Slides keep their instant cuts.</li>
+</ol>
+<p>Source: <code class="mono">components.css</code> and <code class="mono">components.js</code>, published with this page.</p></section>
+
 <section id="backdrops"><h2>Backdrops</h2>
 <p>Covers, section slides and the space around a docs reading sheet carry a seeded backdrop. There are nine styles. Each project picks one, and its name is the seed, so the picture stays the same on every build and differs from every other project.</p>
 <div class="bd-grid" id="bd-grid"></div>
@@ -118,7 +189,7 @@ footer{margin-top:var(--space-7);padding-top:var(--space-4);border-top:1px solid
 <li>One backdrop per project. A deck, its course handouts and its docs share it; never mix styles within one.</li>
 <li>Seed with the project or deck name, for example <code class="mono">Overview of HTTP</code> or <code class="mono">t61codec</code>.</li>
 <li>Content slides and reading sheets stay plain. Backdrops only sit behind titles, section dividers and wide-screen margins.</li>
-<li>Backdrops use the background, the hairline colour and lightness steps between them. Never add a hue or raise their contrast.</li>
+<li>Backdrops use the background, the hairline colour and lightness steps between them. Never add a hue or raise their contrast. The one exception is the <a class="ma-link" href="#edge">edge</a> of an app.</li>
 </ol>
 <p>Source: <code class="mono">backdrops.js</code>, published with this page. Call <code class="mono">MaBackdrops.drawBackdrop(ctx, "circuit", "Overview of HTTP", "dark")</code> on any 16:9 canvas. Palettes: <code class="mono">dark</code> for talks and dark pages, <code class="mono">sand</code> for courses, <code class="mono">paper</code> for light pages.</p>
 </section>
@@ -204,5 +275,60 @@ function draw(){var p=pal();cvs.forEach(function(o){B.drawBackdrop(o.c.getContex
 document.getElementById('theme').addEventListener('click',function(){setTimeout(draw,0);});
 if(window.matchMedia)matchMedia('(prefers-color-scheme: light)').addEventListener('change',draw);
 draw();
+})();
+</script>
+<script src="components.js"></script>
+<script>
+(function(){
+var C=window.MaComponents;if(!C)return;
+var $=function(id){return document.getElementById(id)},relayout=[];
+// One mark per group. Arrow keys move focus and selection, step is the row length of a grid.
+function group(box,attr,step,onPick){
+  var mark=box.querySelector('.ma-mark'),items=[].slice.call(box.querySelectorAll('button')),now=0;
+  function pick(i,animate){now=i;items.forEach(function(b,k){b.tabIndex=k===i?0:-1;if(k===i)b.setAttribute(attr,'true');else if(attr==='aria-selected')b.setAttribute(attr,'false');else b.removeAttribute(attr)});C.moveMark(mark,items[i],animate);if(onPick)onPick(i)}
+  items.forEach(function(b,i){b.addEventListener('click',function(){pick(i,true)})});
+  box.addEventListener('keydown',function(e){var d={ArrowRight:1,ArrowLeft:-1,ArrowDown:step,ArrowUp:-step}[e.key],i=now+d;if(!d||!items[i])return;e.preventDefault();items[i].focus();pick(i,true)});
+  relayout.push(function(){C.moveMark(mark,items[now],false)});pick(0,false);
+}
+group($('sel').querySelector('.ma-tabs'),'aria-selected',1);
+var help=['Name, language and time zone.','Sign-in, sessions and API tokens.','Database, backups and retention.','Metrics, traces and where they go.'];
+group($('sel').querySelector('.ma-list'),'aria-current',1,function(i){$('sel-help').textContent=help[i]});
+
+var kits=['Python','Sphinx','Testing','Git','UX'];
+function state(i){return i<5?'filled':i<10?'free':'locked'}
+for(var i=0;i<12;i++){var b=document.createElement('button');b.innerHTML='<span class="ma-slot ma-slot--'+state(i)+'"></span><span></span>';b.lastChild.textContent=kits[i]||(i<10?'Free':'Locked');$('slots').appendChild(b);if(i<10){var m=document.createElement('span');m.className='ma-slot ma-slot--'+state(i);$('meter').appendChild(m)}}
+group($('slots'),'aria-current',4,function(i){$('slot-help').textContent={filled:'This kit is loaded.',free:'Load a kit to use this slot.',locked:'This server allows 10 kits. Raise the limit in its configuration.'}[state(i)]});
+
+var nodes=[['traefik','Edge proxy',.12,.8],['keycloak','Sign-in for every tool',.38,.9],['postgres','Three databases',.66,.7],['signoz','Traces and metrics',.9,.86]],map=$('map'),svg=map.querySelector('svg'),node=0;
+function el(name,attrs){var e=document.createElementNS('http://www.w3.org/2000/svg',name);for(var k in attrs)e.setAttribute(k,attrs[k]);svg.appendChild(e);return e}
+function drawMap(animate){var w=map.clientWidth,h=map.clientHeight,t=map.querySelector('p'),n=nodes[node],x=n[2]*w,y=n[3]*h,left=x>w/2,bend=x+(left?-40:40),end=bend+(left?-150:150),top=70;svg.textContent='';
+  nodes.slice(1).forEach(function(b,i){var a=nodes[i];el('line',{x1:a[2]*w,y1:a[3]*h,x2:b[2]*w,y2:b[3]*h})});
+  var a=Math.atan2(top-y,bend-x),line=el('path',{'class':'ma-leader',d:'M'+(x+9*Math.cos(a))+' '+(y+9*Math.sin(a))+'L'+bend+' '+top+'H'+end});
+  t.style.left=Math.min(bend,end)+'px';t.style.top=top-27+'px';t.textContent='';var s=document.createElement('b');s.textContent=n[0];t.append(s,n[1]);
+  map.querySelectorAll('button').forEach(function(b,i){b.setAttribute('aria-pressed',i===node)});if(animate)C.drawLeader(line)}
+nodes.forEach(function(n,i){var b=document.createElement('button');b.style.left=n[2]*100+'%';b.style.top=n[3]*100+'%';b.setAttribute('aria-label',n[0]);b.onclick=function(){if(i===node)return;node=i;drawMap(true)};map.appendChild(b)});
+relayout.push(function(){drawMap(false)});
+
+var foot=$('blocked').querySelector('.ma-card__foot');
+function blocked(on){foot.innerHTML=on?'<p class="ma-card__reason"><b>Blocked</b>Needs maintenance mode.</p><button class="ma-button ma-button--secondary" type="button">Turn it on</button>':'<span style="color:var(--ink-muted)">Changes apply at once.</span><button class="ma-button ma-button--primary" type="button">Change storage</button>';foot.querySelector('button').onclick=function(){blocked(!on);foot.querySelector('button').focus()}}
+blocked(true);
+
+var risky=$('risky');
+function ask(step,focus){risky.innerHTML=[
+  '<div class="ma-card__head"><h3 class="ma-card__name">quartermaster-test</h3><span class="ma-card__count">312</span></div><p>Test instance with 312 kits.</p><div class="ma-card__foot" style="justify-content:flex-start"><button class="ma-button ma-button--danger" type="button">Delete</button></div>',
+  '<div class="ma-card__head"><h3 class="ma-card__name">Delete quartermaster-test?</h3></div><p>All 312 kits and their history are lost. You cannot undo this.</p><div class="ma-card__foot" style="justify-content:flex-start"><button class="ma-button ma-button--secondary" type="button">Cancel</button><button class="ma-button ma-button--danger" type="button">Delete for good</button></div>',
+  '<div class="ma-card__head"><h3 class="ma-card__name">Deleted</h3></div><p role="status">This is only an example, so you can bring it back.</p><div class="ma-card__foot"><button class="ma-button ma-button--secondary" type="button">Start again</button></div>'][step];
+  var b=risky.querySelectorAll('button');b[0].onclick=function(){ask(step===0?1:0,true)};if(b[1])b[1].onclick=function(){ask(2,true)};if(focus)b[0].focus()}
+risky.addEventListener('keydown',function(e){if(e.key==='Escape'&&risky.querySelectorAll('button').length===2)ask(0,true)});
+ask(0);
+
+var edge=C.createEdge($('app'),{style:'contours',seed:'quartermaster'}),bar=$('app-status');
+function level(l,focus){edge.set(l);bar.innerHTML={rest:'<span style="color:var(--ink-muted)">Connected</span>',mode:'<b style="color:var(--warn)">Maintenance mode</b><button class="ma-button ma-button--secondary" data-level="rest">Leave</button>',problem:'<b style="color:var(--critical)">Connection lost</b><span style="color:var(--ink-muted)">Trying again</span>',action:'<b style="color:var(--critical)">Not connected</b><span>3 changes not saved</span><button class="ma-button ma-button--secondary" data-calm>Got it</button><button class="ma-button ma-button--secondary" data-level="rest">Try again</button>'}[l];
+  document.querySelectorAll('#edge-levels button').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.level===l)})}
+$('edge').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;if(b.dataset.level)level(b.dataset.level);else if('calm' in b.dataset){edge.calm();b.nextElementSibling.focus();b.remove()}});
+level('rest');
+
+function layout(){relayout.forEach(function(f){f()})}
+new ResizeObserver(layout).observe(document.querySelector('.wrap'));if(document.fonts)document.fonts.ready.then(layout);
 })();
 </script>
