@@ -1,5 +1,6 @@
 <title>Michel Albert Design System</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@400;600&family=Source+Sans+3:wght@400;600&display=swap">
+<link rel="stylesheet" href="components.css">
 <style>
 :root{--surface-100:#1c1916;--surface-200:#24201c;--surface-300:#2e2924;--line:#3d3731;--line-strong:#7a7065;--ink:#ece6dd;--ink-muted:#a89f93;--accent:#4fb3a9;--accent-hover:#6cc7be;--on-accent:#10201e;--accent-subtle:#1f3331;--clay:#b07d56;--good:#8fb573;--warn:#e0a83c;--critical:#e8806a;--good-subtle:#232b1f;--warn-subtle:#2d2515;--critical-subtle:#33211c;--shadow:rgba(0,0,0,.40);--space-1:4px;--space-2:8px;--space-3:12px;--space-4:16px;--space-5:24px;--space-6:32px;--space-7:48px;--space-8:64px;--radius-0:0;--radius-sm:2px;--radius-md:4px;--font-sans:"Source Sans 3","Noto Sans",system-ui,sans-serif;--font-mono:"Source Code Pro",ui-monospace,Menlo,monospace;--diagram-1:#4f948c;--diagram-2:#b17e00;--diagram-3:#204e7d;--diagram-4:#6e3e33;--diagram-5:#fdb7e9;--diagram-6:#c5d3ac;--on-diagram-1:#24201c;--on-diagram-2:#24201c;--on-diagram-3:#ece6dd;--on-diagram-4:#ece6dd;--on-diagram-5:#24201c;--on-diagram-6:#24201c;color-scheme:dark}
 @media (prefers-color-scheme:light){:root:not([data-theme="dark"]){--surface-100:#f6f2ec;--surface-200:#fffdf9;--surface-300:#ebe5dc;--line:#d9d0c3;--line-strong:#8a7f72;--ink:#231e19;--ink-muted:#5e554b;--accent:#0f6e68;--accent-hover:#0a5651;--on-accent:#ffffff;--accent-subtle:#dcece9;--clay:#8c5a38;--good:#3d6b2a;--warn:#8a5a00;--critical:#a63a24;--good-subtle:#e1ecd9;--warn-subtle:#f3e6c6;--critical-subtle:#f3dcd5;--shadow:rgba(60,40,20,.14);--diagram-1:#abddd7;--diagram-2:#f6c88c;--diagram-3:#004a87;--diagram-4:#6f4c44;--diagram-5:#ba70a4;--diagram-6:#72912f;--on-diagram-1:#231e19;--on-diagram-2:#231e19;--on-diagram-3:#fffdf9;--on-diagram-4:#fffdf9;--on-diagram-5:#231e19;--on-diagram-6:#231e19;color-scheme:light}}
@@ -46,44 +47,6 @@ footer{margin-top:var(--space-7);padding-top:var(--space-4);border-top:1px solid
 .bd-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:var(--space-5) var(--space-4)}
 .bd-grid figure canvas{display:block;width:100%;height:auto;aspect-ratio:16/9;border:1px solid var(--line);border-radius:var(--radius-md)}
 .bd-grid figcaption b{color:var(--ink);font-weight:600}
-/* Michel Albert components. Tokens only; prefix ma-. */
-.ma-button{font:600 14px/21px var(--font-sans);height:36px;padding:0 var(--space-4);border:1px solid transparent;border-radius:var(--radius-md);cursor:pointer;display:inline-flex;align-items:center;gap:var(--space-2);transition:background-color .1s,border-color .1s}
-.ma-button:focus-visible,.ma-input:focus-visible,.ma-link:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
-.ma-button--primary{background:var(--accent);color:var(--on-accent)}
-.ma-button--primary:hover{background:var(--accent-hover)}
-.ma-button--secondary{background:var(--surface-200);color:var(--ink);border-color:var(--line-strong)}
-.ma-button--secondary:hover{background:var(--surface-300)}
-.ma-button--ghost{background:transparent;color:var(--accent)}
-.ma-button--ghost:hover{background:var(--surface-300);color:var(--accent-hover)}
-.ma-button:disabled{background:var(--surface-300);color:var(--ink-muted);border-color:var(--line);cursor:not-allowed}
-.ma-field{display:flex;flex-direction:column;gap:var(--space-1);max-width:360px}
-.ma-field__label{font:600 12px/16px var(--font-sans);letter-spacing:.8px;text-transform:uppercase;color:var(--ink-muted)}
-.ma-field__hint{font:400 12px/16px var(--font-sans);color:var(--ink-muted)}
-.ma-field__hint--error{color:var(--critical)}
-.ma-input{font:400 14px/21px var(--font-sans);color:var(--ink);background:var(--surface-200);border:1px solid var(--line-strong);border-radius:var(--radius-md);padding:var(--space-2) var(--space-3);height:38px;box-sizing:border-box}
-.ma-input::placeholder{color:var(--ink-muted)}
-.ma-input--mono{font-family:var(--font-mono)}
-.ma-input--error{border-color:var(--critical)}
-.ma-tag{display:inline-flex;align-items:center;gap:var(--space-1);font:600 12px/16px var(--font-sans);letter-spacing:.8px;text-transform:uppercase;padding:2px var(--space-2);border:1px solid var(--line-strong);border-radius:var(--radius-sm);color:var(--ink-muted);background:transparent}
-.ma-tag--accent{color:var(--accent);border-color:var(--accent);background:var(--accent-subtle)}
-.ma-tag--good{color:var(--good);border-color:var(--good)}
-.ma-tag--warn{color:var(--warn);border-color:var(--warn)}
-.ma-tag--critical{color:var(--critical);border-color:var(--critical)}
-.ma-callout{--k:var(--accent);--kbg:var(--accent-subtle);background:var(--kbg);border:1px solid var(--line);border-radius:var(--radius-md);color:var(--ink);font:400 14px/21px var(--font-sans);max-width:560px;overflow:hidden}
-.ma-callout--done{--k:var(--good);--kbg:var(--good-subtle)}
-.ma-callout--check{--k:var(--warn);--kbg:var(--warn-subtle)}
-.ma-callout--blocked{--k:var(--critical);--kbg:var(--critical-subtle)}
-.ma-callout__title{display:flex;align-items:baseline;gap:var(--space-2);margin:0;padding:var(--space-2) var(--space-4);background:color-mix(in srgb,var(--k) 8%,transparent);border-bottom:1px solid var(--line);color:var(--k);font:600 12px/16px var(--font-sans);letter-spacing:.8px;text-transform:uppercase}
-.ma-callout__glyph{font-family:var(--font-mono);font-weight:600}
-.ma-callout__body{margin:0;padding:var(--space-3) var(--space-4)}
-.ma-table{width:100%;border-collapse:collapse;font:400 14px/21px var(--font-sans);color:var(--ink);background:var(--surface-200);border:1px solid var(--line)}
-.ma-table th{font:600 12px/16px var(--font-sans);letter-spacing:.8px;text-transform:uppercase;color:var(--ink-muted);background:var(--surface-300);text-align:left;padding:var(--space-2) var(--space-3)}
-.ma-table td{padding:var(--space-3);border-top:1px solid var(--line);vertical-align:top}
-.ma-table td.num,.ma-table th.num{text-align:right;font-family:var(--font-mono);font-variant-numeric:tabular-nums}
-.ma-table tbody tr:hover td{background:var(--surface-300)}
-.ma-link{color:var(--accent);text-decoration:underline;text-underline-offset:3px}
-.ma-link:hover{color:var(--accent-hover)}
-@media (prefers-reduced-motion:reduce){.ma-button{transition:none}}
 </style>
 <div class="wrap">
 <header class="top"><span class="mark">Michel Albert</span><nav aria-label="Sections"><a class="ma-link" href="#colour">Colour</a><a class="ma-link" href="#type">Type</a><a class="ma-link" href="#shape">Shape</a><a class="ma-link" href="#components">Components</a><a class="ma-link" href="#backdrops">Backdrops</a><a class="ma-link" href="#slides">Slides</a><a class="ma-link" href="#imagery">Imagery</a></nav><button id="theme" class="ma-button ma-button--secondary themebtn" type="button">Switch to light</button></header>
