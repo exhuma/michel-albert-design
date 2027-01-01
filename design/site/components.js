@@ -37,6 +37,46 @@ function moveMark(mark, target, animate = true) {
   for (const side of sides) mark.style.setProperty(`--${side}`, `${next[side]}px`)
 }
 
+/**
+ * Turn the buttons in *box* into a group with one travelling mark.
+ *
+ * Arrow keys move focus and selection together. Only the selected button is in the tab
+ * order.
+ *
+ * @param {HTMLElement} box  a ma-tabs, ma-list or ma-grid that holds one ma-mark
+ * @param {{step?: number, onPick?: (index: number) => void}} options  *step* is the
+ *   number of columns of a grid, for the up and down keys
+ */
+function createSelection(box, { step = 1, onPick = () => {} } = {}) {
+  const mark = box.querySelector('.ma-mark')
+  const items = [...box.querySelectorAll('button')]
+  const attribute = box.classList.contains('ma-tabs') ? 'aria-selected' : 'aria-current'
+  let index = 0
+
+  function pick(next, animate = true) {
+    index = next
+    items.forEach((item, i) => {
+      item.tabIndex = i === index ? 0 : -1
+      item.setAttribute(attribute, i === index)
+    })
+    moveMark(mark, items[index], animate)
+    onPick(index)
+  }
+
+  items.forEach((item, i) => item.addEventListener('click', () => pick(i)))
+  box.addEventListener('keydown', event => {
+    const move = { ArrowRight: 1, ArrowLeft: -1, ArrowDown: step, ArrowUp: -step }[event.key]
+    const item = move && items[index + move]
+    if (!item) return
+    event.preventDefault()
+    item.focus()
+    pick(index + move)
+  })
+  new ResizeObserver(() => moveMark(mark, items[index], false)).observe(box)
+  pick(0, false)
+  return { pick, get index() { return index } }
+}
+
 /** Let an SVG *path* draw itself from its start. Use it when the selection changes. */
 function drawLeader(path) {
   if (reduced()) return
@@ -165,5 +205,5 @@ function createEdge(host, { style = 'contours', seed }) {
   }
 }
 
-window.MaComponents={moveMark:moveMark,drawLeader:drawLeader,createEdge:createEdge};
+window.MaComponents={moveMark:moveMark,drawLeader:drawLeader,createSelection:createSelection,createEdge:createEdge};
 })();

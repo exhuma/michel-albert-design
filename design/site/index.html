@@ -1,10 +1,13 @@
+<!DOCTYPE html>
+<html lang="en">
 <title>Michel Albert Design System</title>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@400;600&family=Source+Sans+3:wght@400;600&display=swap">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="fonts.css">
+<link rel="stylesheet" href="tokens.css">
 <link rel="stylesheet" href="components.css">
+<link rel="stylesheet" href="examples.css">
 <style>
-:root{--surface-100:#1c1916;--surface-200:#24201c;--surface-300:#2e2924;--line:#3d3731;--line-strong:#7a7065;--ink:#ece6dd;--ink-muted:#a89f93;--accent:#4fb3a9;--accent-hover:#6cc7be;--on-accent:#10201e;--accent-subtle:#1f3331;--clay:#b07d56;--good:#8fb573;--warn:#e0a83c;--critical:#e8806a;--good-subtle:#232b1f;--warn-subtle:#2d2515;--critical-subtle:#33211c;--shadow:rgba(0,0,0,.40);--space-1:4px;--space-2:8px;--space-3:12px;--space-4:16px;--space-5:24px;--space-6:32px;--space-7:48px;--space-8:64px;--radius-0:0;--radius-sm:2px;--radius-md:4px;--motion-front:130ms;--motion-back:260ms;--motion-fade:140ms;--motion-draw:380ms;--motion-edge:1000ms;--motion-breath:4000ms;--ease-settle:cubic-bezier(.16,1,.3,1);--font-sans:"Source Sans 3","Noto Sans",system-ui,sans-serif;--font-mono:"Source Code Pro",ui-monospace,Menlo,monospace;--diagram-1:#4f948c;--diagram-2:#b17e00;--diagram-3:#204e7d;--diagram-4:#6e3e33;--diagram-5:#fdb7e9;--diagram-6:#c5d3ac;--on-diagram-1:#24201c;--on-diagram-2:#24201c;--on-diagram-3:#ece6dd;--on-diagram-4:#ece6dd;--on-diagram-5:#24201c;--on-diagram-6:#24201c;color-scheme:dark}
-@media (prefers-color-scheme:light){:root:not([data-theme="dark"]){--surface-100:#f6f2ec;--surface-200:#fffdf9;--surface-300:#ebe5dc;--line:#d9d0c3;--line-strong:#8a7f72;--ink:#231e19;--ink-muted:#5e554b;--accent:#0f6e68;--accent-hover:#0a5651;--on-accent:#ffffff;--accent-subtle:#dcece9;--clay:#8c5a38;--good:#3d6b2a;--warn:#8a5a00;--critical:#a63a24;--good-subtle:#e1ecd9;--warn-subtle:#f3e6c6;--critical-subtle:#f3dcd5;--shadow:rgba(60,40,20,.14);--diagram-1:#abddd7;--diagram-2:#f6c88c;--diagram-3:#004a87;--diagram-4:#6f4c44;--diagram-5:#ba70a4;--diagram-6:#72912f;--on-diagram-1:#231e19;--on-diagram-2:#231e19;--on-diagram-3:#fffdf9;--on-diagram-4:#fffdf9;--on-diagram-5:#231e19;--on-diagram-6:#231e19;color-scheme:light}}
-:root[data-theme="light"]{--surface-100:#f6f2ec;--surface-200:#fffdf9;--surface-300:#ebe5dc;--line:#d9d0c3;--line-strong:#8a7f72;--ink:#231e19;--ink-muted:#5e554b;--accent:#0f6e68;--accent-hover:#0a5651;--on-accent:#ffffff;--accent-subtle:#dcece9;--clay:#8c5a38;--good:#3d6b2a;--warn:#8a5a00;--critical:#a63a24;--good-subtle:#e1ecd9;--warn-subtle:#f3e6c6;--critical-subtle:#f3dcd5;--shadow:rgba(60,40,20,.14);--diagram-1:#abddd7;--diagram-2:#f6c88c;--diagram-3:#004a87;--diagram-4:#6f4c44;--diagram-5:#ba70a4;--diagram-6:#72912f;--on-diagram-1:#231e19;--on-diagram-2:#231e19;--on-diagram-3:#fffdf9;--on-diagram-4:#fffdf9;--on-diagram-5:#231e19;--on-diagram-6:#231e19;color-scheme:light}
 body{background:var(--surface-100);color:var(--ink);font:400 18.5px/30px var(--font-sans)}
 *{box-sizing:border-box}
 .wrap{max-width:960px;margin:0 auto;padding-inline:var(--space-4);padding-block:var(--space-6) var(--space-8)}
@@ -48,23 +51,15 @@ footer{margin-top:var(--space-7);padding-top:var(--space-4);border-top:1px solid
 .bd-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:var(--space-5) var(--space-4)}
 .bd-grid figure canvas{display:block;width:100%;height:auto;aspect-ratio:16/9;border:1px solid var(--line);border-radius:var(--radius-md)}
 .bd-grid figcaption b{color:var(--ink);font-weight:600}
-.map{position:relative;height:250px}
-.map svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
-.map line{stroke:var(--line-strong)}
-.map button{position:absolute;width:32px;height:32px;margin:-16px;padding:0;border:0;background:none;display:grid;place-items:center;cursor:pointer}
-.map button::before{content:"";width:14px;height:14px;border:1.5px solid var(--line-strong);border-radius:50%;background:var(--surface-200)}
-.map button[aria-pressed=true]::before{border-color:var(--accent);background:var(--accent)}
-.map button:focus-visible{outline:2px solid var(--accent);border-radius:var(--radius-sm)}
-.map p{position:absolute;width:150px;margin:0;font-size:14px;line-height:21px}
-.map b{display:block;font-weight:600;height:27px}
 .app{border:1px solid var(--line);border-radius:var(--radius-md)}
 .app-head{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:var(--space-2) var(--space-4);min-height:56px;padding:var(--space-2) var(--space-4);background:var(--surface-200);border-bottom:1px solid var(--line);font-size:14px;line-height:21px}
 .app-head b{font-weight:600}
+.app-mode{color:var(--warn)}
 .app-body{padding:var(--space-7) var(--space-8) 80px}
 @media (max-width:600px){.app-body{padding:var(--space-6) var(--space-5) var(--space-7)}}
 </style>
 <div class="wrap">
-<header class="top"><span class="mark">Michel Albert</span><nav aria-label="Sections"><a class="ma-link" href="#colour">Colour</a><a class="ma-link" href="#type">Type</a><a class="ma-link" href="#shape">Shape</a><a class="ma-link" href="#components">Components</a><a class="ma-link" href="#selection">Selection</a><a class="ma-link" href="#states">States</a><a class="ma-link" href="#edge">Edge</a><a class="ma-link" href="#motion">Motion</a><a class="ma-link" href="#backdrops">Backdrops</a><a class="ma-link" href="#slides">Slides</a><a class="ma-link" href="#imagery">Imagery</a></nav><button id="theme" class="ma-button ma-button--secondary themebtn" type="button">Switch to light</button></header>
+<header class="top"><span class="mark">Michel Albert</span><nav aria-label="Sections"><a class="ma-link" href="#colour">Colour</a><a class="ma-link" href="#type">Type</a><a class="ma-link" href="#shape">Shape</a><a class="ma-link" href="#components">Components</a><a class="ma-link" href="#selection">Selection</a><a class="ma-link" href="#states">States</a><a class="ma-link" href="#edge">Edge</a><a class="ma-link" href="#motion">Motion</a><a class="ma-link" href="#backdrops">Backdrops</a><a class="ma-link" href="#slides">Slides</a><a class="ma-link" href="#imagery">Imagery</a></nav><a class="ma-button ma-button--ghost" href="demo.html">Demo app</a><button id="theme" class="ma-button ma-button--secondary themebtn" type="button">Switch to light</button></header>
 
 <div class="hero">
 <span class="label">Design system</span>
@@ -223,6 +218,9 @@ footer{margin-top:var(--space-7);padding-top:var(--space-4);border-top:1px solid
 
 <footer>Voice: short sentences, sentence case, no emoji, no exclamation marks. Name things by what they are.</footer>
 </div>
+<script src="backdrops.js"></script>
+<script src="components.js"></script>
+<script src="examples.js"></script>
 <script>
 (function(){
 var names=["surface-100", "surface-200", "surface-300", "line", "line-strong", "ink", "ink-muted", "accent", "accent-hover", "on-accent", "accent-subtle", "clay", "good", "warn", "critical", "good-subtle", "warn-subtle", "critical-subtle", "shadow", "diagram-1", "diagram-2", "diagram-3", "diagram-4", "diagram-5", "diagram-6"];
@@ -240,21 +238,9 @@ function paint(){
     b.appendChild(s);b.appendChild(c);d.appendChild(i);d.appendChild(b);sw.appendChild(d);
   });
 }
-var btn=document.getElementById('theme');
-function current(){
-  var a=document.documentElement.getAttribute('data-theme');
-  if(a)return a;
-  return window.matchMedia&&matchMedia('(prefers-color-scheme: light)').matches?'light':'dark';
-}
-function label(){btn.textContent=current()==='dark'?'Switch to light':'Switch to dark';}
-btn.addEventListener('click',function(){
-  document.documentElement.setAttribute('data-theme',current()==='dark'?'light':'dark');
-  label();paint();
-});
-paint();label();
+MaExamples.themeSwitch(document.getElementById('theme'),paint);paint();
 })();
 </script>
-<script src="backdrops.js"></script>
 <script>
 (function(){
 var B=window.MaBackdrops;if(!B)return;
@@ -277,58 +263,39 @@ if(window.matchMedia)matchMedia('(prefers-color-scheme: light)').addEventListene
 draw();
 })();
 </script>
-<script src="components.js"></script>
 <script>
 (function(){
-var C=window.MaComponents;if(!C)return;
-var $=function(id){return document.getElementById(id)},relayout=[];
-// One mark per group. Arrow keys move focus and selection, step is the row length of a grid.
-function group(box,attr,step,onPick){
-  var mark=box.querySelector('.ma-mark'),items=[].slice.call(box.querySelectorAll('button')),now=0;
-  function pick(i,animate){now=i;items.forEach(function(b,k){b.tabIndex=k===i?0:-1;if(k===i)b.setAttribute(attr,'true');else if(attr==='aria-selected')b.setAttribute(attr,'false');else b.removeAttribute(attr)});C.moveMark(mark,items[i],animate);if(onPick)onPick(i)}
-  items.forEach(function(b,i){b.addEventListener('click',function(){pick(i,true)})});
-  box.addEventListener('keydown',function(e){var d={ArrowRight:1,ArrowLeft:-1,ArrowDown:step,ArrowUp:-step}[e.key],i=now+d;if(!d||!items[i])return;e.preventDefault();items[i].focus();pick(i,true)});
-  relayout.push(function(){C.moveMark(mark,items[now],false)});pick(0,false);
-}
-group($('sel').querySelector('.ma-tabs'),'aria-selected',1);
+var C=MaComponents,X=MaExamples,$=function(id){return document.getElementById(id)};
+C.createSelection(document.querySelector('#sel .ma-tabs'));
 var help=['Name, language and time zone.','Sign-in, sessions and API tokens.','Database, backups and retention.','Metrics, traces and where they go.'];
-group($('sel').querySelector('.ma-list'),'aria-current',1,function(i){$('sel-help').textContent=help[i]});
+C.createSelection(document.querySelector('#sel .ma-list'),{onPick:function(i){$('sel-help').textContent=help[i]}});
 
-var kits=['Python','Sphinx','Testing','Git','UX'];
-function state(i){return i<5?'filled':i<10?'free':'locked'}
-for(var i=0;i<12;i++){var b=document.createElement('button');b.innerHTML='<span class="ma-slot ma-slot--'+state(i)+'"></span><span></span>';b.lastChild.textContent=kits[i]||(i<10?'Free':'Locked');$('slots').appendChild(b);if(i<10){var m=document.createElement('span');m.className='ma-slot ma-slot--'+state(i);$('meter').appendChild(m)}}
-group($('slots'),'aria-current',4,function(i){$('slot-help').textContent={filled:'This kit is loaded.',free:'Load a kit to use this slot.',locked:'This server allows 10 kits. Raise the limit in its configuration.'}[state(i)]});
+var names=['Python','Sphinx','Testing','Git','UX'],slots=[];
+for(var i=0;i<12;i++)slots.push({name:names[i]||(i<10?'Free':'Locked'),state:i<5?'filled':i<10?'free':'locked'});
+var text={filled:'This kit is loaded.',free:'Load a kit to use this slot.',locked:'This server allows 10 kits. Raise the limit in its configuration.'};
+X.slotGrid($('slots'),slots);
+C.createSelection($('slots'),{step:4,onPick:function(i){$('slot-help').textContent=text[slots[i].state]}});
+slots.slice(0,10).forEach(function(s){$('meter').appendChild(X.slot(s.state))});
 
-var nodes=[['traefik','Edge proxy',.12,.8],['keycloak','Sign-in for every tool',.38,.9],['postgres','Three databases',.66,.7],['signoz','Traces and metrics',.9,.86]],map=$('map'),svg=map.querySelector('svg'),node=0;
-function el(name,attrs){var e=document.createElementNS('http://www.w3.org/2000/svg',name);for(var k in attrs)e.setAttribute(k,attrs[k]);svg.appendChild(e);return e}
-function drawMap(animate){var w=map.clientWidth,h=map.clientHeight,t=map.querySelector('p'),n=nodes[node],x=n[2]*w,y=n[3]*h,left=x>w/2,bend=x+(left?-40:40),end=bend+(left?-150:150),top=70;svg.textContent='';
-  nodes.slice(1).forEach(function(b,i){var a=nodes[i];el('line',{x1:a[2]*w,y1:a[3]*h,x2:b[2]*w,y2:b[3]*h})});
-  var a=Math.atan2(top-y,bend-x),line=el('path',{'class':'ma-leader',d:'M'+(x+9*Math.cos(a))+' '+(y+9*Math.sin(a))+'L'+bend+' '+top+'H'+end});
-  t.style.left=Math.min(bend,end)+'px';t.style.top=top-27+'px';t.textContent='';var s=document.createElement('b');s.textContent=n[0];t.append(s,n[1]);
-  map.querySelectorAll('button').forEach(function(b,i){b.setAttribute('aria-pressed',i===node)});if(animate)C.drawLeader(line)}
-nodes.forEach(function(n,i){var b=document.createElement('button');b.style.left=n[2]*100+'%';b.style.top=n[3]*100+'%';b.setAttribute('aria-label',n[0]);b.onclick=function(){if(i===node)return;node=i;drawMap(true)};map.appendChild(b)});
-relayout.push(function(){drawMap(false)});
+X.networkMap($('map'),[{name:'traefik',text:'Edge proxy',x:.12,y:.8},{name:'keycloak',text:'Sign-in for every tool',x:.38,y:.9},{name:'postgres',text:'Three databases',x:.66,y:.7},{name:'signoz',text:'Traces and metrics',x:.9,y:.86}]);
 
-var foot=$('blocked').querySelector('.ma-card__foot');
-function blocked(on){foot.innerHTML=on?'<p class="ma-card__reason"><b>Blocked</b>Needs maintenance mode.</p><button class="ma-button ma-button--secondary" type="button">Turn it on</button>':'<span style="color:var(--ink-muted)">Changes apply at once.</span><button class="ma-button ma-button--primary" type="button">Change storage</button>';foot.querySelector('button').onclick=function(){blocked(!on);foot.querySelector('button').focus()}}
+var foot=document.querySelector('#blocked .ma-card__foot');
+function blocked(on,focus){
+  foot.innerHTML=on?'<p class="ma-card__reason"><b>Blocked</b>Needs maintenance mode.</p>':'<span style="color:var(--ink-muted)">Changes apply at once.</span>';
+  var b=X.button(on?'secondary':'primary',on?'Turn it on':'Change storage',function(){blocked(!on,true)});foot.append(b);if(focus)b.focus();
+}
 blocked(true);
+X.riskyCard($('risky'),{name:'quartermaster-test',count:'312',text:'Test instance with 312 kits.',action:'Delete',warning:'All 312 kits and their history are lost. You cannot undo this.',done:'Deleted'});
 
-var risky=$('risky');
-function ask(step,focus){risky.innerHTML=[
-  '<div class="ma-card__head"><h3 class="ma-card__name">quartermaster-test</h3><span class="ma-card__count">312</span></div><p>Test instance with 312 kits.</p><div class="ma-card__foot" style="justify-content:flex-start"><button class="ma-button ma-button--danger" type="button">Delete</button></div>',
-  '<div class="ma-card__head"><h3 class="ma-card__name">Delete quartermaster-test?</h3></div><p>All 312 kits and their history are lost. You cannot undo this.</p><div class="ma-card__foot" style="justify-content:flex-start"><button class="ma-button ma-button--secondary" type="button">Cancel</button><button class="ma-button ma-button--danger" type="button">Delete for good</button></div>',
-  '<div class="ma-card__head"><h3 class="ma-card__name">Deleted</h3></div><p role="status">This is only an example, so you can bring it back.</p><div class="ma-card__foot"><button class="ma-button ma-button--secondary" type="button">Start again</button></div>'][step];
-  var b=risky.querySelectorAll('button');b[0].onclick=function(){ask(step===0?1:0,true)};if(b[1])b[1].onclick=function(){ask(2,true)};if(focus)b[0].focus()}
-risky.addEventListener('keydown',function(e){if(e.key==='Escape'&&risky.querySelectorAll('button').length===2)ask(0,true)});
-ask(0);
-
-var edge=C.createEdge($('app'),{style:'contours',seed:'quartermaster'}),bar=$('app-status');
-function level(l,focus){edge.set(l);bar.innerHTML={rest:'<span style="color:var(--ink-muted)">Connected</span>',mode:'<b style="color:var(--warn)">Maintenance mode</b><button class="ma-button ma-button--secondary" data-level="rest">Leave</button>',problem:'<b style="color:var(--critical)">Connection lost</b><span style="color:var(--ink-muted)">Trying again</span>',action:'<b style="color:var(--critical)">Not connected</b><span>3 changes not saved</span><button class="ma-button ma-button--secondary" data-calm>Got it</button><button class="ma-button ma-button--secondary" data-level="rest">Try again</button>'}[l];
-  document.querySelectorAll('#edge-levels button').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.level===l)})}
-$('edge').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;if(b.dataset.level)level(b.dataset.level);else if('calm' in b.dataset){edge.calm();b.nextElementSibling.focus();b.remove()}});
+var edge=C.createEdge($('app'),{seed:'quartermaster'}),bar=$('app-status');
+var status={rest:'<span style="color:var(--ink-muted)">Connected</span>',mode:'<b class="app-mode">Maintenance mode</b>',problem:'<b style="color:var(--critical)">Connection lost</b><span style="color:var(--ink-muted)">Trying again</span>',action:'<b style="color:var(--critical)">Not connected</b><span>3 changes not saved</span>'};
+function level(l){
+  edge.set(l);bar.innerHTML=status[l];
+  if(l==='mode')bar.append(X.button('secondary','Leave',function(){level('rest')}));
+  if(l==='action'){var got=X.button('secondary','Got it',function(){edge.calm();retry.focus();got.remove()}),retry=X.button('secondary','Try again',function(){level('rest')});bar.append(got,retry)}
+  document.querySelectorAll('#edge-levels button').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.level===l)});
+}
+$('edge-levels').addEventListener('click',function(e){var b=e.target.closest('button');if(b)level(b.dataset.level)});
 level('rest');
-
-function layout(){relayout.forEach(function(f){f()})}
-new ResizeObserver(layout).observe(document.querySelector('.wrap'));if(document.fonts)document.fonts.ready.then(layout);
 })();
 </script>
