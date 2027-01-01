@@ -87,7 +87,7 @@ function showSection(){
 // Edge and header
 var edge=C.createEdge($('app'),{seed:'quartermaster'}),timers=[],lost='';
 function time(){return new Date().toLocaleTimeString([],{hour:'2-digit',minute:'2-digit',second:'2-digit'})}
-function word(text,style){var b=document.createElement(style==='muted'?'span':'b');b.textContent=text;if(style==='muted'||style==='mode')b.className=style;else if(style)b.style.color='var(--critical)';return b}
+function word(text,style){var b=document.createElement(style==='muted'?'span':'b');b.textContent=text;if(style==='muted'||style==='mode')b.className=style;else if(style)b.style.color='var(--'+style+')';return b}
 function level(l,note){
   timers.forEach(clearTimeout);timers=[];
   if((l==='problem'||l==='action')&&(edge.level==='rest'||edge.level==='mode'))lost=time();
@@ -97,7 +97,7 @@ function level(l,note){
   $('status').replaceChildren.apply($('status'),{
     rest:[word(note||'Connected','muted')],
     mode:[word('Maintenance mode','mode'),X.button('secondary','Leave',function(){level('rest')})],
-    problem:[word('Connection lost','critical'),word('Trying again','muted')],
+    problem:[word('Connection lost','warn'),word('Trying again','muted')],
     action:[word('Not connected','critical'),document.createTextNode('3 changes not saved'),got,retry]}[l]);
   document.querySelectorAll('#levels button').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.level===l)});
   showSection();

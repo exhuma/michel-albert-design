@@ -72,13 +72,15 @@ middle. It tells the situation of the whole app, never of a single item.
 |---|---|---|
 | `rest` | Nothing to tell | Neutral, still |
 | `mode` | Something the user switched on | `support`, swells up once |
-| `problem` | Something is wrong, the app handles it | `critical`, fades in |
-| `action` | The user has to act | `critical` and stronger, breathes |
+| `problem` | Something is wrong, the app handles it | `warn`, fades in |
+| `action` | The user has to act | `critical` with a solid line around the app, breathes |
 
 - If the edge keeps moving, it is the user's turn. A "Got it" button stops the
   movement and keeps the message.
 - The header always names the situation in words and holds the way out.
 - Show the highest level only.
+- The solid line is needed: with red-green blindness, yellow and red can look
+  the same. It also works with `prefers-reduced-motion`.
 - Show a lost connection only after about 3 seconds. This is a guess and has
   not been tested in a real app yet.
 - When a problem is over, leave a note in the header with the start and the

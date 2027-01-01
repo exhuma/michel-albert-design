@@ -84,8 +84,10 @@
 .ma-edge-host{position:relative;isolation:isolate;overflow:hidden}
 .ma-edge{position:absolute;inset:0;z-index:-1;pointer-events:none;mask-size:100% 100%;background-color:var(--line-strong);opacity:.38}
 .ma-edge[data-level=mode]{background-color:var(--support);opacity:.5}
-.ma-edge[data-level=problem]{background-color:var(--critical);opacity:.5}
+.ma-edge[data-level=problem]{background-color:var(--warn);opacity:.7}
 .ma-edge[data-level=action]{background-color:var(--critical);opacity:.8}
 .ma-edge[data-calm]{opacity:.38}
+/* "Needs you" must not depend on colour or movement alone. */
+.ma-edge-host:has(>.ma-edge[data-level=action]:not([data-calm]))::after{content:"";position:absolute;inset:0;border:3px solid var(--critical);border-radius:inherit;pointer-events:none}
 
 @media (prefers-reduced-motion:reduce){.ma-button,.ma-mark{transition:none!important}}

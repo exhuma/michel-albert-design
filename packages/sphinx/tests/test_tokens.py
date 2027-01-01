@@ -34,6 +34,8 @@ PAIRS = [
     ("support", "support-subtle", 4.5),  # note title
     ("ink", "support-subtle", 4.5),  # note text
     ("on-accent", "accent", 4.5),
+    ("warn", "surface-200", 4.5),  # problem in an app header
+    ("critical", "surface-200", 4.5),  # danger button, needs-you header
     ("good", "surface-300", 4.5),  # code strings
     ("warn", "surface-300", 4.5),  # code numbers
     ("critical", "surface-300", 4.5),  # code errors

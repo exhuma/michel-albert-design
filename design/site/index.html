@@ -151,12 +151,13 @@ footer{margin-top:var(--space-7);padding-top:var(--space-4);border-top:1px solid
 <div class="tablewrap"><table class="ma-table"><thead><tr><th>Level</th><th>Use for</th><th>Look</th></tr></thead><tbody>
 <tr><td>Rest</td><td>Nothing to tell. The identity of the app.</td><td>Neutral, quiet, still</td></tr>
 <tr><td>Mode</td><td>Something the user switched on: maintenance, acting as another user, production</td><td>Teal. Swells up on entry, then still</td></tr>
-<tr><td>Problem</td><td>Something is wrong, and the app is handling it</td><td>Red. Fades in, then still</td></tr>
-<tr><td>Needs you</td><td>The user has to act, or something is lost</td><td>Red and stronger. Breathes until the user acts</td></tr></tbody></table></div>
+<tr><td>Problem</td><td>Something is wrong, and the app is handling it</td><td>Yellow. Fades in, then still</td></tr>
+<tr><td>Needs you</td><td>The user has to act, or something is lost</td><td>Red, with a solid line around the app. Breathes until the user acts</td></tr></tbody></table></div>
 <ol class="rules">
 <li>The header always names the situation in words and holds the way out. The edge is never the only signal.</li>
 <li>"Needs you" has a "Got it" button. It stops the movement and keeps the message.</li>
 <li>Show the highest level only: needs you, problem, mode, rest.</li>
+<li>Colour alone is not enough to tell the levels apart. With red-green blindness, yellow and red can look the same. The solid line makes "needs you" clear without colour and without movement.</li>
 <li>Show a lost connection only after about 3 seconds, because most drops end by themselves. This number is a guess and has not been tested yet.</li>
 <li>When a problem is over, go back to rest and leave a note in the header with the start and the end time.</li>
 <li>Form errors, finished saves and single failed items do not belong here. Use a callout or a tag.</li>
@@ -302,7 +303,7 @@ blocked(true);
 X.riskyCard($('risky'),{name:'quartermaster-test',count:'312',text:'Test instance with 312 kits.',action:'Delete',warning:'All 312 kits and their history are lost. You cannot undo this.',done:'Deleted'});
 
 var edge=C.createEdge($('app'),{seed:'quartermaster'}),bar=$('app-status');
-var status={rest:'<span style="color:var(--ink-muted)">Connected</span>',mode:'<b class="app-mode">Maintenance mode</b>',problem:'<b style="color:var(--critical)">Connection lost</b><span style="color:var(--ink-muted)">Trying again</span>',action:'<b style="color:var(--critical)">Not connected</b><span>3 changes not saved</span>'};
+var status={rest:'<span style="color:var(--ink-muted)">Connected</span>',mode:'<b class="app-mode">Maintenance mode</b>',problem:'<b style="color:var(--warn)">Connection lost</b><span style="color:var(--ink-muted)">Trying again</span>',action:'<b style="color:var(--critical)">Not connected</b><span>3 changes not saved</span>'};
 function level(l){
   edge.set(l);bar.innerHTML=status[l];
   if(l==='mode')bar.append(X.button('secondary','Leave',function(){level('rest')}));
