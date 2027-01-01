@@ -1,0 +1,38 @@
+name: Pages
+
+# Publish the reference page and the demo app. Needs "GitHub Actions" as source
+# in the Pages settings of the repository.
+on:
+  push:
+    branches: [main]
+    paths:
+      - "design/**"
+      - "packages/sphinx/src/michel_albert_sphinx/static/fonts/**"
+      - ".github/workflows/pages.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      # the fonts live in the Sphinx package, see design/site/fonts.css
+      - run: cp -r packages/sphinx/src/michel_albert_sphinx/static/fonts design/site/fonts
+      - uses: actions/configure-pages@v6
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: design/site
+      - id: deployment
+        uses: actions/deploy-pages@v5

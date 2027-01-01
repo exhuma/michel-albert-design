@@ -9,6 +9,10 @@ Michel Albert's design system and everything that ships it, in one place.
 | [`packages/slidev/`](packages/slidev/) | `slidev-theme-michel-albert`: Slidev theme for talks and courses. |
 | [`plugins/`](plugins/) | Claude Code plugins: `michel-albert-docs` (Sphinx) and `michel-albert-slides` (Slidev). |
 
+The reference page and a demo app are published at
+<https://exhuma.github.io/michel-albert-design/> whenever `design/` changes on
+`main`.
+
 ## Install
 
 Sphinx docs (pip, pin a tag):

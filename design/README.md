@@ -12,8 +12,11 @@ reference with live examples.
 | `backdrops.mjs` | The nine seeded backdrops and the guide for choosing one. ES module, canvas 2D. |
 | `components.mjs` | What CSS alone cannot do: travelling marks, leader lines, the edge. ES module without dependencies. |
 | `site/index.html` | Reference page: palette, type, shape, components, selection, states, edge, motion, backdrops, slides, imagery. |
+| `site/demo.html` | A small app with made-up content that uses everything together. |
+| `site/tokens.css` | The tokens as CSS variables. Generated. |
 | `site/components.css` | Styles of all components. Needs the tokens as CSS variables. |
 | `site/components.js` | Browser build of `components.mjs` for the page. Generated. |
+| `site/examples.js`, `site/examples.css` | Shared by the two pages. Not part of the design system. |
 | `site/backdrops.js` | Browser build of `backdrops.mjs` for the page. Generated. |
 
 ## Core rules
