@@ -8,9 +8,12 @@ reference with live examples.
 
 | File | Role |
 |---|---|
-| `tokens.json` | Colours (dark and light), with the intended use of each token. Packages generate their CSS from a copy. |
+| `tokens.json` | Colours (dark and light), type, spacing, radii and motion, with the intended use of each token. Packages generate their CSS from a copy. |
 | `backdrops.mjs` | The nine seeded backdrops and the guide for choosing one. ES module, canvas 2D. |
-| `site/index.html` | Reference page: palette, type, shape, components, backdrops, slides, imagery. |
+| `components.mjs` | What CSS alone cannot do: travelling marks, leader lines, the edge. ES module without dependencies. |
+| `site/index.html` | Reference page: palette, type, shape, components, selection, states, edge, motion, backdrops, slides, imagery. |
+| `site/components.css` | Styles of all components. Needs the tokens as CSS variables. |
+| `site/components.js` | Browser build of `components.mjs` for the page. Generated. |
 | `site/backdrops.js` | Browser build of `backdrops.mjs` for the page. Generated. |
 
 ## Core rules
@@ -27,6 +30,55 @@ reference with live examples.
   and a 2px accent line.
 - Running text near 65 characters per line. Code and other preformatted blocks never wrap.
 - Voice: short sentences, sentence case, no emoji, no exclamation marks.
+
+## Apps
+
+- A panel is a card. Its name is top left, its count or cost top right. Help
+  for the selected item and the actions have a fixed place at the bottom.
+- Muted ink is for labels, ink for values, teal for what is active, critical
+  for what is blocked or dangerous.
+- One mark per group shows the selection: a tinted field in lists, corner
+  marks in grids, the 2px line in tabs. The selected name is set in weight
+  600. Selection and keyboard focus are two different marks.
+- Slots show capacity: solid is filled, outlined is free, hatched is locked.
+  The number is always written next to them.
+- A blocked panel stays readable. The reason takes the place of the action,
+  with a way out if there is one.
+- Offer undo before you ask for confirmation. If there is no undo, the card
+  itself asks. "Cancel" appears where "Delete" was and has the focus. Use a
+  dialog only if the action affects more than one item.
+
+### Edge
+
+The space around the cards carries the project's backdrop, faded towards the
+middle. It tells the situation of the whole app, never of a single item.
+
+| Level | Use for | Look |
+|---|---|---|
+| `rest` | Nothing to tell | Neutral, still |
+| `mode` | Something the user switched on | `warn`, swells up once |
+| `problem` | Something is wrong, the app handles it | `critical`, fades in |
+| `action` | The user has to act | `critical` and stronger, breathes |
+
+- If the edge keeps moving, it is the user's turn. A "Got it" button stops the
+  movement and keeps the message.
+- The header always names the situation in words and holds the way out.
+- Show the highest level only.
+- Show a lost connection only after about 3 seconds. This is a guess and has
+  not been tested in a real app yet.
+- When a problem is over, leave a note in the header with the start and the
+  end time.
+
+### Motion
+
+- A mark stretches: the front edge leaves first, the back edge follows. A new
+  selection interrupts it.
+- A leader line in a map or diagram draws itself when the selection changes,
+  not when the page opens.
+- Values, numbers and typed text never animate.
+- Only the edge at level `action` repeats. Everything else moves once.
+- With `prefers-reduced-motion`, marks jump and the edge only changes its
+  colour and strength.
 
 ## Backdrops
 
@@ -47,7 +99,8 @@ deck, its handouts and its docs share it. Content stays on plain surfaces.
 | `barcode` | Encodings, binary formats, identifiers, inventory, analytics |
 
 Backdrops use the background, the hairline colour and lightness steps between
-them. Never add a hue or raise their contrast.
+them. Never add a hue or raise their contrast. The edge of an app is the one
+exception, see above.
 
 Every surface draws them with this generator: Slidev imports `backdrops.mjs`,
 and the design site and the Sphinx package ship the browser build
